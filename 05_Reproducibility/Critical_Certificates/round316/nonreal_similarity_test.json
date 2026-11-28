@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "known_first_and_second_derivatives_recovered": true,
+  "omitting_normalization_term_rejected": true,
+  "nonconstant_eigenvectors": true,
+  "not_external_review": true
+}

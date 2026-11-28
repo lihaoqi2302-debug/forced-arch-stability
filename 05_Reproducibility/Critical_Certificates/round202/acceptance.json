@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "fresh160_passed": true,
+  "exact_parameter_coverage_passed": true,
+  "protected_files_checked": 14251,
+  "protected_mismatches": [],
+  "scope": "uniform complete-space waveform accuracy and opposite stability on a nonzero parameter interval",
+  "same_frozen_reference_families": true,
+  "self_review_not_external": true
+}

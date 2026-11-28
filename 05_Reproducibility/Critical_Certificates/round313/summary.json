@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "condition": "half_damping",
+      "root_interval": [
+        "972292631/1073741824",
+        "972358167/1073741824"
+      ],
+      "display": [
+        0.9055180763825774,
+        0.9055791115388274
+      ],
+      "public_outward_interval": [
+        "452759/500000",
+        "45279/50000"
+      ],
+      "width": "1/16384",
+      "two_precision_endpoint_signs": true,
+      "unique_and_transverse_from311": true
+    },
+    {
+      "condition": "frequency_low",
+      "root_interval": [
+        "986952405/1073741824",
+        "987017941/1073741824"
+      ],
+      "display": [
+        0.9191710548475385,
+        0.9192320900037885
+      ],
+      "public_outward_interval": [
+        "919171/1000000",
+        "919233/1000000"
+      ],
+      "width": "1/16384",
+      "two_precision_endpoint_signs": true,
+      "unique_and_transverse_from311": true
+    }
+  ]
+}

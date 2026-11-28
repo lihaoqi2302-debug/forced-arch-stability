@@ -1,0 +1,1015 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "condition": "half_damping",
+      "bits": 128,
+      "passed": true,
+      "uniform_monodromy_second_order_remainder_upper_display": 5.897622893684503e-10,
+      "uniform_remainder_upper_dyadic": [
+        36662811307645311604843955870511381374483112731474383723856732739402717721413,
+        -285
+      ],
+      "cells": [
+        {
+          "cell": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "radius_upper_display": 4.056576968492147e-08,
+          "radius_upper_dyadic": [
+            78805858856090382879676374295230260918863896197451282443278697212929503799771,
+            -280
+          ],
+          "centers": [
+            [
+              -0.97102944299138,
+              0.04441448392566527
+            ],
+            [
+              -0.9710294429913802,
+              -0.04441448392566516
+            ],
+            [
+              0.9979956042359508,
+              0.01761041922773854
+            ],
+            [
+              0.9999429844283142,
+              0.01643285178743941
+            ],
+            [
+              0.9979956042359507,
+              -0.017610419227737907
+            ],
+            [
+              0.9999429844283155,
+              -0.016432851787440802
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00027629715850707726,
+            -0.0002753369203674083
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            7.442052719852654e-06,
+            1.0056609610842315e-05
+          ],
+          "curvature_dyadics": [
+            [
+              16365247,
+              -41
+            ],
+            [
+              707670989,
+              -46
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -303725901,
+              -40
+            ],
+            [
+              -302802191,
+              -40
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.0002762370977507089,
+            -0.00027539698839973425
+          ]
+        },
+        {
+          "cell": 1,
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "radius_upper_display": 4.117825524696108e-08,
+          "radius_upper_dyadic": [
+            19998928876100529963545535650823060858639222070309407466693965051616807169899,
+            -278
+          ],
+          "centers": [
+            [
+              -0.9710295424787823,
+              0.04441232011276519
+            ],
+            [
+              -0.9710295424787825,
+              -0.04441232011276519
+            ],
+            [
+              0.9980381345499546,
+              0.01766162636574764
+            ],
+            [
+              0.9998998094519949,
+              0.016412040900396302
+            ],
+            [
+              0.9980381345499518,
+              -0.017661626365749535
+            ],
+            [
+              0.9998998094519947,
+              -0.01641204090039498
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00027064279220212484,
+            -0.00026965634924636106
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.2670235648215566e-05,
+            1.5294972186552513e-05
+          ],
+          "curvature_dyadics": [
+            [
+              891588571,
+              -46
+            ],
+            [
+              1076287985,
+              -46
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -595006271,
+              -41
+            ],
+            [
+              -593124107,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00027057752549808356,
+            -0.0002697216164051497
+          ]
+        },
+        {
+          "cell": 2,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "radius_upper_display": 4.1635561729285586e-08,
+          "radius_upper_dyadic": [
+            20221027645456777719183629212581524492989794922235723576513998347152818064177,
+            -278
+          ],
+          "centers": [
+            [
+              -0.9710296419638801,
+              0.044410156248086974
+            ],
+            [
+              -0.9710296419638804,
+              -0.04441015624808686
+            ],
+            [
+              0.998079505412329,
+              0.017715430002582577
+            ],
+            [
+              0.9998577936629708,
+              0.016388603155049843
+            ],
+            [
+              0.9980795054123291,
+              -0.017715430002582803
+            ],
+            [
+              0.9998577936629703,
+              -0.016388603155050162
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0002623075661176699,
+            -0.000261306543052342
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.8051178926725697e-05,
+            2.0700333180911912e-05
+          ],
+          "curvature_dyadics": [
+            [
+              158779849,
+              -43
+            ],
+            [
+              728328225,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -288331817,
+              -40
+            ],
+            [
+              -574775967,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.0002622362599140615,
+            -0.0002613778483464557
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "half_damping",
+      "bits": 160,
+      "passed": true,
+      "uniform_monodromy_second_order_remainder_upper_display": 5.897622893684503e-10,
+      "uniform_remainder_upper_dyadic": [
+        36662811307645311604843955619504322085088260309924371830921828358977207026975,
+        -285
+      ],
+      "cells": [
+        {
+          "cell": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "radius_upper_display": 4.056576968492147e-08,
+          "radius_upper_dyadic": [
+            39402929428045191439838186877937009543807292668495493177786417577939146546963,
+            -279
+          ],
+          "centers": [
+            [
+              -0.97102944299138,
+              0.04441448392566527
+            ],
+            [
+              -0.9710294429913802,
+              -0.04441448392566516
+            ],
+            [
+              0.9979956042359508,
+              0.01761041922773854
+            ],
+            [
+              0.9999429844283142,
+              0.01643285178743941
+            ],
+            [
+              0.9979956042359507,
+              -0.017610419227737907
+            ],
+            [
+              0.9999429844283155,
+              -0.016432851787440802
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00027629715850707726,
+            -0.0002753369203674083
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            7.442052719852654e-06,
+            1.0056609610842315e-05
+          ],
+          "curvature_dyadics": [
+            [
+              16365247,
+              -41
+            ],
+            [
+              707670989,
+              -46
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -303725901,
+              -40
+            ],
+            [
+              -302802191,
+              -40
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.0002762370977507089,
+            -0.00027539698839973425
+          ]
+        },
+        {
+          "cell": 1,
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "radius_upper_display": 4.117825524696108e-08,
+          "radius_upper_dyadic": [
+            39997857752201059927091071027953165777185337350465736948759206564204631779393,
+            -279
+          ],
+          "centers": [
+            [
+              -0.9710295424787823,
+              0.04441232011276519
+            ],
+            [
+              -0.9710295424787825,
+              -0.04441232011276519
+            ],
+            [
+              0.9980381345499546,
+              0.01766162636574764
+            ],
+            [
+              0.9998998094519949,
+              0.016412040900396302
+            ],
+            [
+              0.9980381345499518,
+              -0.017661626365749535
+            ],
+            [
+              0.9998998094519947,
+              -0.01641204090039498
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00027064279220212484,
+            -0.00026965634924636106
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.2670235648215566e-05,
+            1.5294972186552513e-05
+          ],
+          "curvature_dyadics": [
+            [
+              891588571,
+              -46
+            ],
+            [
+              1076287985,
+              -46
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -595006271,
+              -41
+            ],
+            [
+              -593124107,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00027057752549808356,
+            -0.0002697216164051497
+          ]
+        },
+        {
+          "cell": 2,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "radius_upper_display": 4.1635561729285586e-08,
+          "radius_upper_dyadic": [
+            80884110581827110876734516297022167441038797580453811008815558272362440635331,
+            -280
+          ],
+          "centers": [
+            [
+              -0.9710296419638801,
+              0.044410156248086974
+            ],
+            [
+              -0.9710296419638804,
+              -0.04441015624808686
+            ],
+            [
+              0.998079505412329,
+              0.017715430002582577
+            ],
+            [
+              0.9998577936629708,
+              0.016388603155049843
+            ],
+            [
+              0.9980795054123291,
+              -0.017715430002582803
+            ],
+            [
+              0.9998577936629703,
+              -0.016388603155050162
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0002623075661176699,
+            -0.000261306543052342
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.8051178926725697e-05,
+            2.0700333180911912e-05
+          ],
+          "curvature_dyadics": [
+            [
+              158779849,
+              -43
+            ],
+            [
+              728328225,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -288331817,
+              -40
+            ],
+            [
+              -574775967,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.0002622362599140615,
+            -0.0002613778483464557
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "frequency_low",
+      "bits": 128,
+      "passed": true,
+      "uniform_monodromy_second_order_remainder_upper_display": 4.836896449792498e-10,
+      "uniform_remainder_upper_dyadic": [
+        60137524914745247334111060799952922567931192339619511365412848453525916670273,
+        -286
+      ],
+      "cells": [
+        {
+          "cell": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6887748476324787e-08,
+          "radius_upper_dyadic": [
+            26116996273472929999272654294730267215644479082438688117948917974515196601387,
+            -279
+          ],
+          "centers": [
+            [
+              -0.9408965401800908,
+              0.08537838850854385
+            ],
+            [
+              -0.9408965401800906,
+              -0.08537838850854385
+            ],
+            [
+              0.9978796387685532,
+              0.024001102670257807
+            ],
+            [
+              0.9998084706623168,
+              0.02231562333960715
+            ],
+            [
+              0.9978796387685497,
+              -0.024001102670260257
+            ],
+            [
+              0.9998084706623185,
+              -0.022315623339604178
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0002042194532805297,
+            -0.00020359797099445132
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.5943132268603222e-05,
+            1.6617423369780226e-05
+          ],
+          "curvature_dyadics": [
+            [
+              280474549,
+              -44
+            ],
+            [
+              584673607,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -897636673,
+              -42
+            ],
+            [
+              -895963321,
+              -42
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00020409894955264463,
+            -0.00020371847335809434
+          ]
+        },
+        {
+          "cell": 1,
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6880725539780146e-08,
+          "radius_upper_dyadic": [
+            52220349306588509510582995730404220924516793894939779535595504119160455578053,
+            -280
+          ],
+          "centers": [
+            [
+              -0.9408968550689332,
+              0.08537492227127286
+            ],
+            [
+              -0.9408968550689331,
+              -0.08537492227127291
+            ],
+            [
+              0.9979101666426969,
+              0.024054577060382182
+            ],
+            [
+              0.9997771199530467,
+              0.022292178180538347
+            ],
+            [
+              0.9979101666426929,
+              -0.024054577060382144
+            ],
+            [
+              0.9997771199530471,
+              -0.022292178180538334
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0001956403516487626,
+            -0.00019499627865116054
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.7681739734598523e-05,
+            1.8342826109574162e-05
+          ],
+          "curvature_dyadics": [
+            [
+              311060455,
+              -44
+            ],
+            [
+              645380819,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -859834161,
+              -42
+            ],
+            [
+              -858203905,
+              -42
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00019550365345821774,
+            -0.00019513297615958436
+          ]
+        },
+        {
+          "cell": 2,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6804516963218884e-08,
+          "radius_upper_dyadic": [
+            104144602551164280157562650724065737322524886701938509968200356299544500656249,
+            -281
+          ],
+          "centers": [
+            [
+              -0.9408971699507954,
+              0.0853714559705182
+            ],
+            [
+              -0.9408971699507953,
+              -0.08537145597051807
+            ],
+            [
+              0.9979392330902381,
+              0.024109194776959737
+            ],
+            [
+              0.9997472303392239,
+              0.02226756140335227
+            ],
+            [
+              0.9979392330902391,
+              -0.02410919477696056
+            ],
+            [
+              0.9997472303392242,
+              -0.022267561403352773
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00018629998248798074,
+            -0.00018564230549600325
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.8975149714606232e-05,
+            1.961979728548613e-05
+          ],
+          "curvature_dyadics": [
+            [
+              83453591,
+              -42
+            ],
+            [
+              86288781,
+              -42
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -102338903,
+              -39
+            ],
+            [
+              -408554125,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00018615338012750726,
+            -0.00018578890603748732
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "frequency_low",
+      "bits": 160,
+      "passed": true,
+      "uniform_monodromy_second_order_remainder_upper_display": 4.836896449792498e-10,
+      "uniform_remainder_upper_dyadic": [
+        15034381228686311833527765159073379437121368406699379234494326520047802937741,
+        -284
+      ],
+      "cells": [
+        {
+          "cell": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6887748476324787e-08,
+          "radius_upper_dyadic": [
+            104467985093891719997090616894657726177058740129775920418935779564764007474599,
+            -281
+          ],
+          "centers": [
+            [
+              -0.9408965401800908,
+              0.08537838850854385
+            ],
+            [
+              -0.9408965401800906,
+              -0.08537838850854385
+            ],
+            [
+              0.9978796387685532,
+              0.024001102670257807
+            ],
+            [
+              0.9998084706623168,
+              0.02231562333960715
+            ],
+            [
+              0.9978796387685497,
+              -0.024001102670260257
+            ],
+            [
+              0.9998084706623185,
+              -0.022315623339604178
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0002042194532805297,
+            -0.00020359797099445132
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.5943132268603222e-05,
+            1.6617423369780226e-05
+          ],
+          "curvature_dyadics": [
+            [
+              280474549,
+              -44
+            ],
+            [
+              584673607,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -897636673,
+              -42
+            ],
+            [
+              -895963321,
+              -42
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00020409894955264463,
+            -0.00020371847335809434
+          ]
+        },
+        {
+          "cell": 1,
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6880725539780146e-08,
+          "radius_upper_dyadic": [
+            52220349306588509510582995588321375482163326993935846349321607350287503224039,
+            -280
+          ],
+          "centers": [
+            [
+              -0.9408968550689332,
+              0.08537492227127286
+            ],
+            [
+              -0.9408968550689331,
+              -0.08537492227127291
+            ],
+            [
+              0.9979101666426969,
+              0.024054577060382182
+            ],
+            [
+              0.9997771199530467,
+              0.022292178180538347
+            ],
+            [
+              0.9979101666426929,
+              -0.024054577060382144
+            ],
+            [
+              0.9997771199530471,
+              -0.022292178180538334
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.0001956403516487626,
+            -0.00019499627865116054
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.7681739734598523e-05,
+            1.8342826109574162e-05
+          ],
+          "curvature_dyadics": [
+            [
+              311060455,
+              -44
+            ],
+            [
+              645380819,
+              -45
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -859834161,
+              -42
+            ],
+            [
+              -858203905,
+              -42
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00019550365345821774,
+            -0.00019513297615958436
+          ]
+        },
+        {
+          "cell": 2,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "radius_upper_display": 2.6804516963218884e-08,
+          "radius_upper_dyadic": [
+            104144602551164280157562650440738170676537592170640029036466014495762004314481,
+            -281
+          ],
+          "centers": [
+            [
+              -0.9408971699507954,
+              0.0853714559705182
+            ],
+            [
+              -0.9408971699507953,
+              -0.08537145597051807
+            ],
+            [
+              0.9979392330902381,
+              0.024109194776959737
+            ],
+            [
+              0.9997472303392239,
+              0.02226756140335227
+            ],
+            [
+              0.9979392330902391,
+              -0.02410919477696056
+            ],
+            [
+              0.9997472303392242,
+              -0.022267561403352773
+            ]
+          ],
+          "simple_disjoint": true,
+          "unique_dominant_pair": true,
+          "other_four_stable": true,
+          "dominant_nonreal": true,
+          "adjugate_left_right_overlap": true,
+          "adjugate_derivative_display": [
+            -0.00018629998248798074,
+            -0.00018564230549600325
+          ],
+          "positive_growth_curvature": true,
+          "curvature_display": [
+            1.8975149714606232e-05,
+            1.961979728548613e-05
+          ],
+          "curvature_dyadics": [
+            [
+              83453591,
+              -42
+            ],
+            [
+              86288781,
+              -42
+            ]
+          ],
+          "denominator_excludes_zero": true,
+          "strict_negative_growth_derivative": true,
+          "growth_derivative_interval": [
+            [
+              -102338903,
+              -39
+            ],
+            [
+              -408554125,
+              -41
+            ]
+          ],
+          "growth_derivative_display": [
+            -0.00018615338012750726,
+            -0.00018578890603748732
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "results/round300/half_damping_128_flow.json.gz": "92a75b5d0825358b83ff12f192fead9ccea6b63a7d22b4e814207cbac6f063e1",
+    "results/round300/half_damping_128.json": "2c6f1ddc9fb65b6846d5d8a42f4ab05b5643bcf249997acaf96572d93a10f890",
+    "results/round213/candidate.json": "eff8f7995abaca1e1fc0451d6913e71b57e252901b2dea3d118f33b6c7d02c5d",
+    "results/round300/half_damping_160_flow.json.gz": "ee48f7c6871801e54331eced5ac549d9d95bd274adfafc1a3dac5e98a0aae067",
+    "results/round300/half_damping_160.json": "531772ad9b7e0d3ac462410f7265fce2c726a2d175d22621588cd06c6f49d14f",
+    "results/round298/frequency_low_128_flow.json.gz": "853be39271b658c6f37c9dbb473538661b2c979d9cff8505721d46cc10616584",
+    "results/round298/frequency_low_128.json": "cbb6bbc703f6f987a12d413ab71fe9f61d250a6d5b282479e8431d81183ac05d",
+    "results/round227/candidate.json": "f503fa785a809ca8e84995a796dfea60de64cca539a7b2f692139e150d0d5b54",
+    "results/round298/frequency_low_160_flow.json.gz": "91514c55da4562732a53ada65cb90ec3b5ad753a795eeee2c057f79f9884529e",
+    "results/round298/frequency_low_160.json": "9ecdb8ff25bae9c9b7a482442a66640d29677bd32487191cab007e6b1ae1e56e"
+  },
+  "does_not_certify_growth_Taylor_remainder": true,
+  "transversality_checked": true
+}

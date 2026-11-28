@@ -1,0 +1,636 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.85]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,longtable,caption,float,placeins}
+\usepackage{enumitem,titlesec,fancyhdr,xcolor,needspace}
+\usepackage{indentfirst}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\urlstyle{same}
+\definecolor{rulegray}{gray}{0.65}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus 1pt}
+\linespread{1.10}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\setlength{\LTpre}{9pt}\setlength{\LTpost}{9pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.65em}{}
+\titlespacing{\section}{0pt}{17pt}{7pt}
+\titlespacing{\subsection}{0pt}{12pt}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Response accuracy and stability misclassification}
+\fancyhead[R]{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{pdftitle={Response accuracy and stability misclassification in a forced arch energy model},pdfauthor={Haoqi Li},pdfkeywords={nonlinear vibration, modal truncation, Floquet stability, a posteriori validation}}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Response accuracy and stability misclassification\\[2pt] in a forced arch energy model\par}
+\vspace{8pt}
+{\large Haoqi Li\par}\vspace{3pt}
+{\small School of Civil Engineering, Henan Polytechnic University, Jiaozuo 454003, Henan, China\par}
+{\small Email: \href{mailto:lihaoqi2302@gmail.com}{lihaoqi2302@gmail.com}\quad ORCID: \href{https://orcid.org/0009-0009-6241-4595}{0009-0009-6241-4595}\par}
+\end{center}
+\vspace{4pt}
+
+\begingroup\normalsize\setlength{\parindent}{0pt}\noindent\textbf{Abstract}\par\vspace{4pt}\noindent
+Reduced-order models of nonlinear structures are commonly accepted on the basis of response agreement, yet an accurate response does not guarantee a correct stability verdict. Using a rigorous a posteriori reference that includes an infinite spatial tail, we compare two- and three-mode truncations of a forced, damped arch energy model, and use controlled comparisons to distinguish orbit correction from feedback removal. First, for a specified periodic branch, we certify a narrow closed forcing interval of positive length near the full-space stability boundary on which the two-mode first-harmonic amplitude error is below 0.09\%, yet the model has two unstable Floquet multipliers while the reference is stable. Second, restoring the third mode reduces a selected local boundary displacement by at least 74.6342\%; replacing either background coefficient term alone leaves the three-mode projection unstable, whereas replacing both stabilizes it. Third, in two six-dimensional affine coefficient-interpolation controls at fixed physical parameters and forcing period---whose intermediate operators need not correspond to nonlinear periodic orbits---exact local linear estimates overstate the endpoint stability margins by at least 24.64\% and 57.76\%. Response accuracy, stability classification and stability margin of a reduced model must therefore be validated separately.
+
+\textbf{Keywords:} nonlinear vibration; modal truncation; periodic orbit; Floquet stability; a posteriori validation; omitted-mode feedback
+
+\par\endgroup\vspace{8pt}
+\FloatBarrier
+\section{Introduction}
+Reduced models of nonlinear structures are often assessed through amplitudes, resonance curves or short trajectory comparisons. Stability is a different observable: it depends on the variational dynamics along the response [30,31]. Near the unit circle, a small change in the orbit or its linearization can alter the stability label while leaving a response plot nearly unchanged. A convincing example must nevertheless exclude simpler explanations, including numerical integration error, comparison of unrelated periodic branches, and unaccounted spatial truncation.
+
+Reduced-order modelling of geometrically nonlinear structures is supported by a mature body of methods, including nonlinear normal modes and invariant-manifold approaches [11--15], indirect and non-intrusive reduction [10], and truncation and perturbation methods for continua with initial curvature [16,17]; Touz\'e et al.\ provide a systematic review [9]. Periodic responses are usually computed by harmonic balance, and their stability is then assessed by Hill's method or Floquet theory [18--22]. These methods, however, mostly yield numerical approximations whose stability verdicts carry no rigorous error bounds. Computer-assisted proofs, on the other hand, can now provide rigorous guarantees for periodic orbits and their spectral properties [23--27], but they have rarely been combined with the assessment of truncation errors in structural reduced models.
+
+Several studies provide important points of reference. Static-force fitting accuracy is a separate validation target, addressed for indirect reduced models in [7]. Dynamic corrections to static condensation have been used to identify important modes [1], spectral-submanifold geometry has been used for mode selection [2], and non-conservative forces associated with condensed modes have been incorporated into reduced equations [3]. Urabe-type bounds provide a posteriori orbit validation [4], and time-spectral projection errors can be bounded [6]. De Bono et al.\ combine enlarged-space orbit corrections with Floquet analysis and select a third mode by considering validation error, unstable modes, internal resonance and frequency [5, Sect.~4.2.1]. Arioli and Koch use computer-assisted bounds from finite-dimensional approximations to prove spectral stability or instability of the complete periodically forced wave system [8]. Existing work, however, either compares models within a finite-dimensional setting or addresses systems without a modal-truncation problem. Response error, true spectral count and stability-boundary displacement have not yet been quantified jointly within a single forced, damped structural model against a rigorous reference that retains the infinite-dimensional tail.
+
+To address this gap, the main contributions of this paper are as follows.
+\begin{enumerate}[leftmargin=2.5em,itemsep=2pt]
+\item For a forced, damped arch energy model and against a rigorous reference that includes the infinite spatial tail, we prove on a near-critical, narrow closed forcing interval of positive length on the specified periodic branch that a two-mode truncation can misclassify Floquet stability while its first-harmonic amplitude error is below 0.09\%, and we quantify how the third mode corrects the local boundary displacement.
+\item We design two complementary controls, feedback deletion on a common orbit and independent truncation. In the two specified four-corner coefficient controls, replacing both the rank-one and strain backgrounds stabilizes the three-mode projection, whereas either single replacement leaves it unstable; this discrete joint-necessity pattern is not a universal mode-selection rule.
+\item In two six-dimensional affine coefficient-interpolation controls with fixed physical parameters and forcing period, whose intermediate operators need not correspond to nonlinear periodic orbits, we certify a unique transverse spectral crossing and strict convexity of the dominant growth rate. These properties explain why first-order sensitivity estimates overstate the stability margin in the two verified coefficient directions, and we quantify the benefit of the second-order correction.
+\end{enumerate}
+Universal minimality of the third mode, the first global instability boundary and engineering robustness ranges are outside the scope of this paper; see the discussion of limitations in Section~\ref{sec:discussion}.
+
+The remainder of the paper is organised as follows. Section~\ref{sec:model} introduces the continuous energy model, the fixed mixed basis and the definitions of branch-identity, response, boundary and stability errors, which serve as the common comparison targets for all three contributions. Section~\ref{sec:method} builds the validation framework (finite periodic solutions, the energy-space tail, the full-space spectral count and the initial-value attraction estimate) together with a standard baseline of equal certificate strength; it underpins the certified statements of contributions (1) and (3). Section~\ref{sec:benchmark} performs the full-space comparison on the benchmark case, showing that the two-mode model assigns an incorrect stability label despite accurate responses and quantifying the third-mode correction of the local boundary (contribution 1). Section~\ref{sec:transfer} transfers the comparison to prespecified parameter conditions: it rechecks the classification in the full space and certifies local attraction and strict growth margins, separates the mechanism through same-orbit feedback deletion, independent truncation and background-coefficient replacement (contribution 2), and finally certifies a unique transverse crossing and local strict convexity along each of two six-dimensional affine coefficient-interpolation controls at fixed physical parameters and forcing period, explaining why first-order estimates overstate the margin (contribution 3). Section~\ref{sec:discussion} relates the results to existing mode-selection criteria and modelling practice and states limitations, and Section~\ref{sec:conclusion} concludes.
+
+\FloatBarrier
+\section{Model and comparison targets}\label{sec:model}
+This section fixes the continuous model, the mixed basis and the error definitions that serve as the common reference for all three contributions.
+
+\subsection{Continuous energy model and fixed mixed basis}
+On the dimensionless interval \(0<x<1\), let the prescribed initial profile be \(w_0(x)=4ax(1-x)+\epsilon a\sin(2\pi x)\). For an incremental displacement \(u\in H^2\cap H_0^1\), consider
+
+\begin{equation}
+\begin{gathered}\mathcal S[u]=\int_0^1w_0'u'\,dx+\frac12\int_0^1(u')^2\,dx,\\[3pt]\mathcal V[u]=\frac12\int_0^1(u'')^2\,dx+\frac12\mathcal S[u]^2.\end{gathered}\tag{1}
+\end{equation}
+
+The weak equation consists of the bending operator and the geometric stretching term obtained from this energy. For classical solutions, the incremental displacement and the incremental bending moment vanish at the endpoints. This is the continuous formulation of the mathematical model studied here; specimen dimensions, material properties and damping have not been calibrated against experiments.
+
+The coefficients are generated by the initial geometry. In the sine basis \(\sqrt2\sin(n\pi x)\), set \(d_n=(n\pi)^2\). Direct integration gives \(h_n=16\sqrt2a/(n\pi)\) for odd \(n\), \(h_2=2\sqrt2\epsilon\pi^2a\), and zero for the remaining even indices. Diagonalize the first eight coordinates of \(\operatorname{diag}(d_n^2)+hh^T\) with an orthogonal matrix \(U_8\), fixing column signs so that the nonzero entries of \(U_8^Th\) are positive. This basis is held fixed across all compared models.
+
+Let \(q=(q_j)\) denote the displacement coordinates in this fixed mixed basis and \(W=\operatorname{diag}(\omega_j)\), where the first eight frequencies are the square roots of the eigenvalues of the above matrix. Define \(H_{1:8}=U_8^Th\) and \(D_{1:8,1:8}=U_8^T\operatorname{diag}(d_n)U_8\). For \(n\ge9\), set \(\omega_n=d_n\), \(H_n=h_n\) and \(D_{nn}=d_n\); the remaining cross-block entries of \(D\) vanish. Let \(H_b\) equal \(H\) on the first eight coordinates and vanish elsewhere. The forced equations are
+
+\begin{equation}
+\begin{gathered}\ddot q+C\dot q+W^2q-H_b(H_b^Tq)+S(q)(H+Dq)=F e_1\cos(\Omega t),\qquad S(q)=H^Tq+\frac12q^TDq,\end{gathered}\tag{2}
+\end{equation}
+
+where \(C=\operatorname{diag}(2\zeta_j\omega_j)\). The conservative potential in these coordinates, consistent with (1), is
+
+\begin{equation*}
+\begin{gathered}V(q)=\tfrac12\|Wq\|^2-\tfrac12(H_b^Tq)^2+\tfrac12 S(q)^2.\end{gathered}
+\end{equation*}
+
+The benchmark case uses
+
+\begin{equation}
+\begin{gathered}a=2.4116138839560874,\quad \epsilon=0.04,\quad \Omega=19.726929219956208,\\[3pt]\zeta_1=2\times10^{-4},\quad \zeta_2=4\times10^{-5},\quad \zeta_{j\ge3}=0.002.\end{gathered}\tag{3}
+\end{equation}
+
+Recorded binary input values define the computational model exactly; printed decimals are descriptive. All models in (2) share the same basis, forcing shape and damping definition. The two- and three-mode models retain the first two and three coordinates of this fixed basis, respectively, and are therefore coordinate truncations of the same system. The forcing acts along the first shape of the fixed eight-mode basis, which differs from the exact first eigenfunction of the infinite-dimensional linearization. The damping is a positive diagonal modal operator prescribed on this mixed basis and in general cannot be represented by a single local viscous damping coefficient in physical space. The infinite-dimensional generator, the tail inverse and the spectral counting conditions are given in the Supplementary Material.
+
+\subsection{Branch identity, response, boundary and stability errors}
+Write the energy state as \(y=(Wq,\dot q)\in X=\ell^2\times\ell^2\). All waveform comparisons use the same forcing frequency, phase convention and basis. Let \(A_N\) be the first-harmonic amplitude of the first mode and \(F_N^*\) the selected critical parameter on the specified local branch, with bracket \([F_N^-,F_N^+]\). Define
+
+\begin{equation*}
+\begin{gathered}e_A=\frac{|A_N-A_\infty|}{A_\infty},\quad
+e_{\rm width}=\frac{F_N^+-F_N^-}{F_N^++F_N^-},\quad
+e_{\rm bias}=\frac{|F_N^*-F_\infty^*|}{|F_\infty^*|}.\end{gathered}\end{equation*}
+
+The illustrative prespecified tolerances are \(e_A\le5\%\), \(e_{\rm width}\le0.1\%\) for each model's own bracket, and \(e_{\rm bias}\le0.1\%\). They are working acceptance thresholds rather than universal engineering limits. The last two test different properties: \(e_{\rm width}\) is a root-bracketing and certification resolution, not a response error, boundary bias or spectral-stability margin, whereas \(e_{\rm bias}\) measures the relative displacement of a selected, connected local boundary from the full-space boundary. As a strengthened indicator, the peak full-period energy-waveform error is normalized by the full-space RMS energy norm, using a certified lower bound on that denominator in computation; the reported quantities are therefore certified upper bounds under a uniform normalization.
+
+Stability is classified by the spectrum of the true single-period evolution. A finite approximate orbit and its floating-point multipliers serve as candidates, and certification requires the true evolution. A statement about a selected local crossing concerns that crossing alone; other crossings on a longer branch require separate treatment.
+
+\FloatBarrier
+\section{Validation framework}\label{sec:method}
+This section builds the full-space certification and initial-value attraction machinery that makes the classification claim of contribution (1) and the path certification of contribution (3) rigorous. Figure~\ref{fig:logic} summarises how the three certificates are chained.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=left, text width=0.75\linewidth, inner sep=5pt, font=\small},
+  arr/.style={-Stealth, thick},
+  node distance=9mm]
+\node[box] (b1) {\textbf{Periodic-orbit certificate (Proposition 1)}\\
+  Input: candidate orbit, full residual, periodic inverse $G$.\\
+  Conclusion: a unique true periodic orbit exists in the product ball, with error $r_0$.};
+\node[box, below=of b1] (b2) {\textbf{Full-space spectral count (Proposition 2)}\\
+  Input: true-orbit error $r_0$, twisted periodic inverse $\Gamma$ and $G_T^{(0)}$.\\
+  Conclusion: no unit-circle multipliers; the unstable count equals the finite reference count.};
+\node[box, below=of b2] (b3) {\textbf{Local attraction of initial data (Proposition 3 and Section~\ref{sec:attract})}\\
+  Input: weighted causal gain $\Gamma_c$, $G_T$ and all-phase bound $C_*$.\\
+  Conclusion: exponential convergence within the initial-data ball.};
+\draw[arr] (b1) -- node[right, font=\small] {$r_0$} (b2);
+\draw[arr] (b2) -- node[right, font=\small] {spectral radius $<1$} (b3);
+\end{tikzpicture}
+\caption{Proof logic of Section~3: periodic-orbit certificate, spectral count, and local attraction.}
+\label{fig:logic}
+\end{figure}
+
+\subsection{Finite periodic solutions and Floquet spectra}
+Finite-model candidates use real Fourier polynomials with temporal truncation \(K=23\). Polynomial nonlinearities are convolved through all generated harmonics, so the residual is not restricted to the harmonic-balance projection. If \(L\) is the periodic linearization, \(G\) bounds its inverse, \(R\) is the complete residual and \(\delta(r)\) bounds the derivative variation in a ball of radius \(r\), a sufficient contraction condition is
+\begin{equation}
+\begin{gathered}Y/r+G\delta(r)<1,\qquad Y=G\|R\|.\end{gathered}\tag{4}
+\end{equation}
+The corresponding periodic fixed-point map is then a contractive self-map of the ball; this is a standard a posteriori tool. The orbit enclosure is propagated into an error bound for the true monodromy matrix, so the numerical Floquet spectrum of the candidate is not taken as the spectrum of the true orbit. Validated Taylor integration and separated complex spectral disks then yield a complete multiplier count. Computations are repeated at different precisions. Boundary results additionally require branch connection and a transverse crossing; neither follows from a single stable/unstable pair of floating-point spectra.
+
+The selected full-space spectral branch is treated through a parameter-dependent Floquet eigenproblem. With the Floquet form \(u(t)e^{\lambda t}\), retained coordinates \(c\) and omitted tail coordinates \(T\), block elimination gives, whenever the periodic operator of the omitted block is invertible,
+\begin{equation}
+\begin{gathered}L_c(\lambda)u=R_c(\lambda)u-K_{cT}L_T(\lambda)^{-1}K_{Tc}u=0,\\[3pt]R_c(\lambda)=(\partial_t+\lambda)^2+C(\partial_t+\lambda)+K(t).\end{gathered}\tag{5}
+\end{equation}
+The omitted-tail correction and its derivatives are included. Complex eigenfunctions, adjoints and auxiliary equations use independent complex coefficients; no real-conjugacy shortcut is imposed on complex unknowns. The corresponding certificates include the required normalization, derivative and branch-identification checks.
+
+Equation (5) is the standard block-elimination identity. It shows that omitted feedback returns to the retained space through a dynamic inverse operator depending on the spectral parameter, the damping and the time-periodic coefficients. Its effect on the critical spectrum therefore cannot be judged from the amplitudes of the omitted coordinates alone; the formula presupposes invertibility of the omitted block. Same-orbit feedback deletion keeps the orbit fixed and isolates the role of variational coupling, whereas an independently truncated model re-solves the nonlinear periodic response, so both the orbit and the variational coefficients change. The two comparisons are complementary but do not furnish a unique additive causal decomposition into orbit change and feedback deletion.
+
+\subsection{Energy space and the periodic tail}
+In energy coordinates \(x=Wq\), the combinations \(DW^{-1}\) and \(W^{-1}DW^{-1}\) are bounded, and \(H\in\ell^2\). The nonlinearity is therefore a smooth cubic map on \(X\), although \(W\) and \(D\) themselves are unbounded. The diagonal linear generator has modal blocks
+\begin{equation}
+\begin{gathered}A_{0,n}(x_n,v_n)=(\omega_n v_n,-\omega_n x_n-2\zeta_n\omega_n v_n).\end{gathered}\tag{6}
+\end{equation}
+The fixed positive high-mode damping and \(\omega_n\to\infty\) give a strongly continuous energy-space semigroup with compact evolution at positive time. Its domain is equivalent to requiring both \(Wx\) and \(Wv\) to be square summable. Bounded variational perturbations preserve positive-time compactness: split the Duhamel integral a small distance from its terminal time, approximate the earlier part by finite modal projections, and bound the terminal contribution by its interval length. The same formula gives norm continuity of the monodromy operator along a bounded coupling homotopy.
+
+The periodic certificates use a 24-mode finite head, while the analytic tail starts at \(n=25\). For the reference equation \(u_n''+2\zeta\omega_nu_n'+\omega_n(\omega_n+S_0(t))u_n=f_n\), use the metric
+\begin{equation}
+\begin{gathered}\langle y_n,P_n(t)y_n\rangle=(1+S_0(t)/\omega_n)|x_n|^2+2\zeta\operatorname{Re}(\bar x_nv_n)+|v_n|^2.\end{gathered}\tag{7}
+\end{equation}
+If \(|S_0|\le s_0\), \(|S_0'|\le s_1\), and \(\omega_n\ge\omega_*\), set
+\begin{equation}
+\begin{gathered}p_-=1-\zeta-s_0/\omega_*>0,\quad p_+=1+\zeta+s_0/\omega_*,\\[3pt]\rho_T=\zeta-\frac{s_1}{2\omega_*^2p_-}>0.\end{gathered}\tag{8}
+\end{equation}
+Direct multiplication gives the metric dissipation identity for the frozen-time matrix. Including \(P_n'\) yields an evolution bound \(C_T\exp[-\rho_T\omega_n(t-s)]\), where \(C_T=\sqrt{p_+/p_-}\). This also controls all complex twisted-periodic inverses through stable convolution; it is not a finite sampling of phase angles.
+
+For periodic existence, define the strictly positive majorant \(\bar h_n=16\sqrt2|a|/(n\pi)\) for every \(n\), including even \(n\). The tail error norm is
+\begin{equation}
+\begin{gathered}\|e_T\|_Z=\sup_{n\ge25}\sqrt{(\omega_n^2e_{q,n}/\bar h_n)^2+(\omega_ne_{v,n}/\bar h_n)^2}.\end{gathered}\tag{9}
+\end{equation}
+This embeds in \(X\) with squared constant \(\sum_{n\ge25}\bar h_n^2/\omega_n^2\). Physical even-mode forcing vanishes, but even-mode errors are not removed. Complete tail sums are evaluated with Hurwitz-\(\zeta\) bounds. The periodic function space consists of modewise continuous periodic functions with a uniform weighted bound; no strong-continuity claim on a weighted sequence supremum space is needed. Each modal convolution is estimated before taking the supremum, avoiding a nonintegrable interchange of the high-frequency supremum and the near-zero convolution kernel.
+
+The following propositions specialize standard a posteriori methods [24,25] and spectral perturbation and semigroup theory [28,29] to the present model. The proof interfaces and the computation of all constants are given in the supplementary lemmas.
+
+\textbf{Proposition 1 (local periodic enclosure).} In finite head energy coordinates and positively weighted tail coordinates, suppose the complete head and tail residual images are bounded by \(\eta_H,\eta_T\), and the derivative blocks of the fixed-point map are bounded by nonnegative \(a_{ij}\) throughout a product ball of radii \(r_H,r_T\). If
+\begin{equation}
+\begin{gathered}\eta_H/r_H+a_{11}+a_{12}r_T/r_H<1,\qquad \eta_T/r_T+a_{22}+a_{21}r_H/r_T<1,\end{gathered}\tag{10}
+\end{equation}
+\noindent then the map is a strict self-map and a contraction in the radius-scaled maximum norm. It has a unique periodic solution in that closed product ball.
+
+The bounds in (10) include the nonlinear dependence on the radii. A comparison matrix evaluated only at the center is used to choose trial radii, not to replace this final test. Existence and uniqueness here concern the stated weighted product ball, not all periodic solutions in energy space.
+
+\subsection{Full-space spectral count}
+After a periodic graph shear, split the variational system into a finite reference head, a stable reference tail and four bounded error blocks. Let their norm bounds be \(e\) for head self-error, \(b\) for tail-to-head coupling, \(c\) for head-to-tail coupling, and \(q_T\) for tail self-feedback. Denote uniform twisted-periodic inverse bounds over all phases by \(\Gamma\) and \(G_T^{(0)}\).
+
+\textbf{Proposition 2 (spectral-count transfer).} Fix one periodic background and one periodic shear. Define the proof homotopy by scaling all four bounded error blocks \(E,B,Q,R\) by the same parameter \(\tau\in[0,1]\), starting from the direct sum of the reference head and stable reference tail. Assume that the shear preserves the generator domain, the positive-time monodromy is compact, and this proof homotopy is norm-continuous. If
+\begin{equation}
+\begin{gathered}G_T^{(0)}q_T<1,\qquad \Gamma\left(e+\frac{bG_T^{(0)}c}{1-G_T^{(0)}q_T}\right)<1,\end{gathered}\tag{11}
+\end{equation}
+\noindent then no multiplier of the homotopy lies on the unit circle. The count outside the unit circle equals the finite reference count. If this count is zero, the full-space spectral radius is strictly below 1.
+
+Indeed, the first inequality permits tail elimination by a Neumann series, and the second proves invertibility of the remaining twisted head problem. At parameter \(\tau\), the tail inverse is bounded by \(G_\tau=G_T^{(0)}/(1-\tau G_T^{(0)}q_T)\), and the effective head perturbation by \(\tau e+\tau^2 bG_\tau c\). These bounds increase with \(\tau\), so the criterion at \(\tau=1\) covers the entire proof homotopy. This \(\tau\) path is distinct from the third-mode coupling parameter \(\theta\) in Section~\ref{sec:transfer}; separate endpoint certificates do not exclude unit-circle spectrum between the certified \(\theta\) bands. Compactness makes the count outside the unit circle finite and prevents its change without a crossing. Reference stability alone would not justify this conclusion.
+
+The orbit error must enter these blocks. Put \(v(q)=H+Dq\), and let \(b_0=\|DW^{-1}\|\), \(d_0=\|W^{-1}DW^{-1}\|\), \(c_0=\|W^{-1}v(q)\|\), and \(V_0=\|v(q)\|\). For an energy displacement bounded by \(r\),
+\begin{equation}
+\begin{gathered}\|\Delta A\|\le(2b_0c_0+V_0d_0)r+\frac32b_0d_0r^2.\end{gathered}\tag{12}
+\end{equation}
+This follows by expanding \(v(q+\delta q)v(q+\delta q)^T+S(q+\delta q)D\) and estimating the resulting rank-one and bounded diagonal combinations. Setting \(r=r_0\) gives the variation bound within the orbit-error radius \(r_0\). The resulting energy-space bound is subsequently multiplied by bounds for the shear and its inverse; all spectral conclusions hold directly for the continuous-time, infinite-dimensional problem.
+
+\textbf{Proposition 3 (causal comparison and a local initial-value ball).} Fix the forcing phase, let \(p(t)\) be the complete periodic solution, and let the reference head and tail systems have weighted causal gains \(\Gamma_c,G_T\) and homogeneous gains \(C_H,C_T\) with weight \(e^{\alpha t}\), \(\alpha>0\). Within the working ball \(\|y-p\|_X\le R_0\), include the nonlinear derivative variation and the graph residual in the block bounds \(e,b,q_T,c\). If the nonnegative matrix
+\begin{equation*}
+\begin{gathered}\mathcal A_{11}=\Gamma_c e,\quad\mathcal A_{12}=\Gamma_c b,\quad\mathcal A_{21}=G_T c,\quad\mathcal A_{22}=G_Tq_T\end{gathered}
+\end{equation*}
+has both diagonal entries below 1 and \(\det(I-\mathcal A)>0\), then its positive inverse yields an explicit gain \(K\). For initial distances not exceeding \(R_0/(2K)\), all forward times satisfy \(\|y(t)-p(t)\|_X\le K e^{-\alpha t}\|y(0)-p(0)\|_X\). The proof uses causal convolution, positive two-component comparison and a first-exit contradiction; the required causal gains cannot be replaced directly by periodic inverses, and their construction is given in the supplementary proof.
+
+\subsection{Interface from periodic certificates to initial-value attraction}
+Periodic existence and spectral counting use periodic and complex phase-twisted inverses, whereas long-time estimates for arbitrary initial perturbations use weighted causal inverses; the two sets of constants are not interchangeable. Write the complete equation as \(y'=A_0y+N(y)+f(t)\), with true periodic orbit \(p\), frozen candidate \(\hat p\) and \(w=y-p\). The remainder in the working ball then satisfies \(\|R(t,w)\|\leq\delta(r_0+R_0)\|w\|\), where \(r_0\) contains both the true periodic-orbit error and the truncation error of the spectral-candidate tail coefficients; at the half-damping point this bound is approximately \(7.754\times10^{-16}\). The causal comparison is first performed on finite time intervals and then extended to all forward times by a first-exit contradiction. The detailed derivation is given in Section~\ref{sec:attract}.
+
+\subsection{Attraction estimate retaining tail initial decay}\label{sec:attract}
+Treating the initial tail perturbation through a weighted supremum discards its rapid decay. If the reference tail evolution bound \(C_T e^{-\beta(t-s)}\) satisfies \(\beta-C_Tq_T>\alpha\), the reference head satisfies \(\|U_H(t,s)\|\le C_*e^{-\alpha(t-s)}\) for all initial and terminal phases, and \(\kappa=\Gamma_c(e+b\bar G_T c)<1\), then retaining the free tail decay yields the explicit gain \(K=(1+g)\sqrt{K_H^2+K_T^2}\), with the initial radius and first-exit argument of Proposition 3. Here \(\bar G_T=G_T/(1-G_Tq_T)\), and \(g\) is a uniform bound for the norm of the periodic graph operator. The conditions \(G_Tq_T<1\) and \(\kappa<1\) are compatible with the original two-component comparison and do not relax the stability threshold. The complete derivation is given in the supplementary proof.
+
+\subsection{Reproducibility and level of evidence}
+Isolated same-implementation reruns were performed for the representative finite-point certificates, complete orbits, auxiliary flows, spectral comparisons, standard baseline, tightened attraction estimate and mode-3 deletion mechanism, with the precision and input-hash details itemized in Supplementary Section 8. Finite point certificates were recomputed at 128 and 160 bits, and the complete orbits, auxiliary flows, spectral comparisons and standard baseline at 160 bits; the comparison certificates in these reruns passed exact rational acceptance. The additional coefficient-control, endpoint and path calculations have the separate verification records described in Supplementary Sections 13 and 17--22. The path-convexity calculation in Supplementary Section 23 is excluded from the isolated-rerun claim: it has partition, source-precision and known-derivative checks, but has not been recomputed in an isolated portable package. Supplementary Section 8 describes the reproduction package, input verification and run procedure. An isolated rerun reproduces the same implementation and is not equivalent to an independent implementation.
+
+\subsection{A standard baseline with an equally strong certificate}
+Zero-extend the two-mode orbit to three modes, form one harmonic-balance Jacobian \(J_0\) and perform three residual corrections using its fixed inverse \(J_0^{-1}\), without updating the Jacobian or performing additional nonlinear solves. Candidate generation reads only the two-mode candidate; it does not read the independent three-mode solution. The latter is used later for an orbit-identity check.
+
+A coarse bound in (4) may reject a valid candidate. Keeping the candidate unchanged, construct an approximate Newton image \(h\) and its complete defect \(d=Lh+R\). Then
+\begin{equation}
+\begin{gathered}\|-L^{-1}R\|\le\|h\|+G\|d\|=:Y_{\rm dir}.\end{gathered}\tag{13}
+\end{equation}
+Two linear defect corrections produce \(h\), which is used only in the proof; the candidate itself is unchanged, and the time of the additional proof correction is reported separately. Replacing \(Y\) by \(Y_{\rm dir}\) provides a fairer certificate for exactly the same three-step baseline. The derivative implementation is checked against the polarization identity of the complete cubic residual and recomputed at 128 and 160 bits. This is a standard a posteriori construction.
+
+\FloatBarrier
+\section{Benchmark case: full-space comparison}\label{sec:benchmark}
+This section addresses contribution (1): on the benchmark case, an accurate two-mode response coexists with a wrong stability label, and the third-mode correction of the local boundary is quantified.
+
+\subsection{Response accuracy with an incorrect stability label}
+On the certified closed forcing interval
+
+\begin{equation}
+\begin{gathered}I=[0.1552281349313170008,\;0.1552281502333622929],\end{gathered}\tag{14}
+\end{equation}
+
+\noindent the full-space periodic family is strictly stable, whereas the connected two-mode family has exactly two unstable multipliers. The decimal endpoints are shown for readability; the formal endpoints are the exact binary rationals given in the supplementary data. Uniform response-error bounds are 0.0898715\% for the first-mode first harmonic and 0.7429804\% for the full-period energy waveform. All time harmonics generated in the residual, the infinite spatial tail and the parameter interval are included. The interval is thus an instance in which the response is accurate while the stability label differs.
+
+The interval has positive length but is narrow and lies near the selected local full-space stability boundary; it separates a certified model discrepancy from an isolated numerical sign disagreement. The uniform upper bound on the real part of the selected spectral branch is about \(-5.49\times10^{-9}\). This one-sided bound supports the stability certificate, but it is not a two-sided spectral enclosure or, by itself, a quantitative estimate of distance to criticality. The result is therefore deterministic model evidence with the errors separated, rather than an estimate of an observable margin in a physical structure. A feedback-deletion comparison along a common orbit changes the stability result, while separate certificates compare genuine reduced-model orbits. These are complementary experiments: deleting a variational coupling on a fixed orbit and solving a truncated nonlinear model are distinct operations.
+
+\subsection{Restoring the third mode}
+Near the comparison parameter \(F_0=0.1552281502333622929\), for the selected connected local boundaries, the relative discrepancy from the full-space reference lies in the following outward-rounded intervals. All response errors in the table are certified upper bounds, and the boundary displacements are enclosing intervals (Table~\ref{tab:1}).
+
+\begin{table}[H]\centering\small
+\caption{Selected local-boundary displacements and stability counts.}\label{tab:1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Quantity} & \textbf{Two modes} & \textbf{Three modes}\\\midrule
+First-mode first-harmonic relative error bound & 0.08360155\% & 0.01653180\%\\
+Full-period energy-waveform relative error bound & 0.74006560\% & 0.29385546\%\\
+Own critical-parameter relative half-width bound & \(6.42522\times10^{-10}\) & \(6.43786\times10^{-10}\)\\
+Selected boundary displacement relative to the full model & 0.26330323\%--0.26365918\% & 0.06643370\%--0.06678895\%\\
+Unstable multipliers at \(F_0\) & 2 & 2\\
+\bottomrule\end{tabular}\end{table}
+The full reference is stable at \(F_0\). Adding the third mode reduces this local-boundary displacement by at least 74.6342\%. Yet both reduced models remain unstable at this near-critical comparison point while the full model is stable. A model bias below 0.1\% therefore cannot replace a pointwise stability check. The models' own bracket widths are much smaller than these discrepancies and are checked separately.
+
+The three-mode correction is effective for this comparison. For two modes, the connected interval from the comparison point to the narrow crossing box excludes other crossings. For three modes, connection of the periodic branch and a unique transverse crossing inside the narrow box are established, while other spectral crossings on the longer continuation path remain to be excluded. Both boundary statements are local (Fig.~\ref{fig:1}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{assets/fig1.pdf}
+\caption{Benchmark case. Top: certified upper bounds on the first-harmonic amplitude error and the full-period energy-waveform error at the same parameter. Bottom: enclosures of the selected local-boundary displacement relative to the full-space reference. The dashed 0.1\% line is the inter-model boundary-bias target, distinct from each model's own bracket-width requirement.}\label{fig:1}
+\end{figure}
+
+\FloatBarrier
+\subsection{Standard fixed-Jacobian baseline}
+The complete residuals after the three fixed-Jacobian corrections are approximately \(1.45518\times10^{-4}\), \(6.04785\times10^{-7}\), and \(3.27615\times10^{-9}\); the zero-extended initial residual is about 1.63749. A coarse estimate proves periodic existence for the second and third candidates but cannot classify their stability. The improved Newton-image bound validates all three candidates; for the third, it certifies the complete spectrum, including two unstable multipliers, and establishes identity with the independently computed three-mode orbit. For that candidate, \(Y_{\rm dir}\) is about \(2.60130\times10^{-9}\), compared with about \(3.62891\times10^{-7}\) for the coarse bound (Table~\ref{tab:2}).
+
+\begin{table}[H]\centering\small
+\caption{Candidate corrections and certification for the standard fixed-Jacobian baseline.}\label{tab:2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.1800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Fixed corrections} & \textbf{Coarse bound: orbit} & \textbf{Coarse bound: stability} & \textbf{Sharpened bound: orbit} & \textbf{Sharpened bound: stability}\\\midrule
+1 & Failed & Not guaranteed & Passed & Not guaranteed\\
+2 & Passed & Not guaranteed & Passed & Not guaranteed\\
+3 & Passed & Not guaranteed & Passed & Passed: 2 unstable multipliers\\
+\bottomrule\end{tabular}\end{table}
+``Not guaranteed'' only means that certification was not completed. Through a common uniqueness ball, all three orbits certified by the sharpened bound coincide with the independently computed three-mode orbit. Because the benchmark parameters were known in advance, this check is not a blind test.
+
+These results show that recovering the correct three-mode orbit requires no dedicated repair algorithm: a standard fixed-Jacobian correction suffices under a fair setting. The emphasis of this work therefore lies in identifying which error indicators are insufficient and which spectral and tail guarantees are necessary. Because no cross-method performance comparison has been carried out on a common platform, at equal precision and including the cost of constructing the reference, no comparative claim about computational efficiency is made (Fig.~\ref{fig:2}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig2.pdf}
+\caption{Left: complete time residuals of the three candidate corrections with a fixed initial Jacobian. Right: on the same frozen candidates, the coarse Newton-image bound compared with the bound after two additional linear proof corrections. The third candidate passes the sharpened certification, including its spectral classification, and coincides with the independent three-mode orbit.}\label{fig:2}
+\end{figure}
+
+\FloatBarrier
+\section{Parameter transfer tests}\label{sec:transfer}
+This section carries contribution (1) to prespecified conditions and then delivers the mechanism-separating controls of contribution (2) and the coefficient-path certification of contribution (3).
+
+\subsection{Prespecified screening}
+Four parameter changes were fixed before the transfer calculations, with all other physical parameters unchanged: high-mode damping multiplied by 0.5 or 2, and forcing frequency multiplied by 0.998 or 1.002. Two-, three- and eight-mode models use the same fixed mixed basis. The search range is \(F\in[0.12,0.20]\) with grid spacing 0.005; when several positive-to-negative crossings occur, the one nearest the benchmark comparison parameter is selected by a predefined rule, and a failed search is neither widened nor removed from the denominator.
+
+The illustrative prespecified screening rule requires all roots to be found in at least three of the four cases and the three-mode local-boundary bias relative to the eight-mode reference to be at least 50\% smaller than the two-mode bias; it determines the subsequent certification effort. These tolerances are fixed working choices for a non-blind case screen, not statistically calibrated acceptance limits. The screen used numerical boundaries of a finite eight-mode reference. Three conditions produced the required bracket and one did not. The unsuccessful higher-frequency condition remains in the denominator as a rejection (Table~\ref{tab:3}).
+
+\begin{table}[H]\centering\small
+\caption{Illustrative prespecified transfer screen against finite eight-mode numerical roots.}\label{tab:3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.1800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Two-mode boundary bias} & \textbf{Three-mode boundary bias} & \textbf{Numerical bias reduction} & \textbf{Screen}\\\midrule
+Half higher-mode damping & 0.199097\% & 0.00697129\% & 96.4985\% & Passed\\
+Doubled higher-mode damping & 0.212851\% & 0.00697727\% & 96.7220\% & Passed\\
+Frequency reduced by 0.2\% & 0.332455\% & 0.0169316\% & 94.9071\% & Passed\\
+Frequency increased by 0.2\% & --- & --- & --- & No prescribed crossing bracket\\
+\bottomrule\end{tabular}\end{table}
+These are finite-reference numerical screening quantities based on floating-point roots. Because the benchmark case shows that the eight-mode and full-space references differ, their reductions of about 95\%--97\% should be kept distinct from the benchmark case's full-space guarantee of at least 74.6342\%.
+
+The common test point, the interval recomputations at two precisions and the modal amplitude-error bounds of each successful condition are summarized in Table~\ref{tab:p3a}. For the higher-frequency case the eight-mode model is certified stable at both ends of the search range, but endpoint stability does not exclude an interior crossing, so the condition remains a rejection (Fig.~\ref{fig:3}).
+\begin{table}[H]\centering\small\caption{Finite-point certificates of the successful conditions}\label{tab:p3a}\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.38\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.62\linewidth-2\tabcolsep\relax}}\toprule Item & Result \\ \midrule Common test point & 1.0005 times its eight-mode candidate root \\ Interval precision & 128 and 160 bits, all certified \\ Stability & eight-mode stable; two-mode with two unstable multipliers; three-mode stable \\ Two-mode amplitude-error bound relative to eight-mode (half damping, doubled damping, reduced frequency, respectively) & 0.07157756\%, 0.07156329\%, 0.03196520\% \\ Corresponding three-mode bound & all below 0.004668\% \\ \bottomrule\end{tabular}\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig3.pdf}
+\caption{Prespecified transfer screen against finite eight-mode numerical roots; the boundary biases are numerical screening quantities rather than certified interval boundaries. The grey, unbracketed condition did not form the prescribed crossing bracket in the specified range; it remains in the four-case denominator as a rejection and is not drawn as zero error. Stability at the test points of the three successful conditions was subsequently certified in finite space, an evidence level distinct from the root biases shown.}\label{fig:3}
+\end{figure}
+
+\subsection{Full-space certification of the transferred conditions}
+\begin{sloppypar}For half high-mode damping, \(\zeta_{j\ge3}=0.001\), the test point is \(F=0.15540525156989815\) and \(\Omega=19.726929219956208\); the exact forcing input is \(1399766066123223\,2^{-53}\). The full periodic orbit and full-space Floquet stability are recertified, with the first 24 modes, the analytic tail from mode 25, the periodic inverse, the true-orbit variational error and the auxiliary spectral reference all recomputed for the new parameter. Here ``stable'' means that the spectral radius of the variational monodromy operator is strictly less than 1; it carries no guarantee about the basin of attraction or the admissible finite perturbation amplitude. The full-space orbit is stable. The response bounds at the same parameter and phase are listed in Table~\ref{tab:4}.\end{sloppypar}
+
+\begin{table}[H]\centering\small
+\caption{Certified response bounds at half higher-mode damping.}\label{tab:4}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Model} & \textbf{First-harmonic error bound} & \textbf{Energy-waveform error bound} & \textbf{Unstable multipliers}\\\midrule
+Two modes & 0.0834480\% & 0.7402370\% & 2\\
+Three modes & 0.0165301\% & 0.2938544\% & 0\\
+Eight modes & 0.0118620\% & 0.2737066\% & 0\\
+\bottomrule\end{tabular}\end{table}
+All errors are relative to the full-space orbit at the new parameter and are rounded upward; the energy peak is normalized by a strict lower bound on the RMS of the full orbit. Since the full model is stable, an accurate response combined with an incorrect two-mode stability label persists at the changed parameter. The three-mode label agrees at this point but not at the benchmark point, so the effect of the correction depends on the position of the parameter point relative to each model's local boundary. The continuous forcing interval is treated in the next subsection.
+
+The spectral comparison uses finite feedback-graph corrections on modes 9--24. With 3 corrections the comparison quantity is 3.76285 and the criterion fails; with 8 corrections and the auxiliary spectral reference unchanged, it falls below 0.029803 and the criterion holds. The 128-bit computation reuses the same reference stream, whereas the 160-bit computation is performed afresh. The twisted periodic inverse, common domain, positive-time compactness and homotopy spectral-counting conditions required for the full-space transfer are given in the supplementary lemmas.
+
+Under the same setting, the standard baseline (three initial-Jacobian corrections plus two linear proof corrections, with the candidate reading only the two-mode orbit) passes periodic-orbit certification and the identity check at all three steps, and the third step passes stability certification, as in the benchmark case.
+
+\subsection{A continuous forcing interval and the certification bottleneck}
+With damping and frequency fixed, let the forcing vary in \(F_0\pm2^{-29}\), where
+
+\begin{equation*}
+\begin{gathered}F_0=1399766066123223\cdot2^{-53}.\end{gathered}
+\end{equation*}
+
+For every forcing on this closed interval, the full model is stable and the two-mode model has two unstable multipliers; the first-harmonic amplitude error is at most 0.0834658\% and the full-period energy peak error at most 0.740246\%. This conclusion follows directly from uniform a posteriori bounds.
+
+The proof keeps the central candidate and periodic inverse fixed, increases the head residual by \(|F-F_0|\), selects head and tail ball radii separately and includes the spectral perturbation caused by the change in the true orbit. The two-mode model uses a periodic inverse covering all twist phases. The 128-bit, 160-bit and fresh 160-bit recomputations all pass.
+
+The relative half-width is about \(1.20\times10^{-8}\), which remains narrow. When the half-width is doubled, the two-mode certificate still passes but the full spectral comparison quantity exceeds 1; the interval is therefore limited by the full-space certifier rather than by the system, and the rejection point should not be read as a true critical load.
+
+\subsection{Full-space recheck at the reduced frequency}
+For frequency \(\times0.998\), \(\Omega=19.687475361516295\) and the forcing is \(F=6983438291094757\cdot2^{-55}\approx0.193829\), with high-mode damping ratio kept at 0.002. The full periodic orbit, periodic inverse, auxiliary spectral reference and infinite-tail bounds are rebuilt at this point. New full-space orbit and spectral certificates are constructed specifically for this parameter and certify zero unstable multipliers (Table~\ref{tab:6}).
+
+\begin{table}[H]\centering\small
+\caption{Response and stability comparison at the frequency-reduced condition.}\label{tab:6}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Model} & \textbf{First-harmonic error bound} & \textbf{Energy-waveform error bound} & \textbf{Unstable multipliers}\\\midrule
+Two modes & 0.044023\% & 0.536419\% & 2\\
+Three modes & 0.015338\% & 0.307386\% & 0\\
+Eight modes & 0.012054\% & 0.286473\% & 0\\
+\bottomrule\end{tabular}\end{table}
+Recomputations at both precisions pass. The error denominators, phase and fixed mixed basis are the same as in the preceding comparisons, and the full-orbit error and infinite tail are included. Small two-mode response errors again fail to guarantee the correct stability label, whereas the three-mode model agrees with the full system at this point. This is a single-point certificate.
+
+The standard baseline behaves as in the other two conditions: all three steps pass the identity check, the third step passes stability certification, and the 160-bit recomputation agrees.
+
+The four conditions therefore carry different levels of evidence: half high-mode damping has a full-space closed interval and a pointwise attraction ball, the reduced frequency has a full-space single-point certificate, doubled high-mode damping has only finite-space evidence, and frequency \(\times1.002\) remains unbracketed in the prescribed search.
+
+\subsection{Local nonlinear attraction}
+Periodic and twisted-periodic inverse bounds do not automatically control arbitrary initial-value perturbations. For that purpose use a weighted causal head gain \(\Gamma_c\), zero-phase homogeneous gain \(C_H\), and an all-starting-phase bound \(\|U_H(t,s)\|\le C_*e^{-\alpha(t-s)}\). For the tail, write the reference estimate as \(C_Te^{-\beta(t-s)}\). Here \(\alpha>0\) is a decay rate, distinct from the geometric parameter \(a\).
+
+
+\begin{equation}
+\begin{gathered}\mathcal R(t,w)=\int_0^1[DN(p+s w)-DN(\hat p)]w\,ds.\end{gathered}\tag{15}
+\end{equation}
+
+
+
+\begin{equation}
+\begin{gathered}\bar G_T=\frac{C_T}{\beta-\alpha-C_Tq_T}=\frac{G_T}{1-G_Tq_T},\qquad G_T=\frac{C_T}{\beta-\alpha}.\end{gathered}\tag{16}
+\end{equation}
+
+
+
+\begin{equation}
+\begin{gathered}\kappa=\Gamma_c(e+b\bar G_Tc)<1,\qquad K_H=\frac{(1+g)(C_H+C_*b\bar G_T)}{1-\kappa},\end{gathered}\tag{17}
+\end{equation}
+
+\begin{equation}
+\begin{gathered}K_T=(1+g)C_T+\bar G_TcK_H,\qquad K=(1+g)\sqrt{K_H^2+K_T^2}.\end{gathered}\tag{18}
+\end{equation}
+
+The full derivation of these bounds (remainder integral, the role of $C_T$, the non-normal counterexample, the constants $g,\kappa,K_H,K_T$ and the passage from finite intervals to all time) is given in Supplementary Section 24.
+
+At the half-damping point \(F=F_0\) and forcing phase zero, after absorbing the tail self-feedback, the certified public values for the perturbation \(w=y-p\) are
+
+\begin{equation}
+\begin{gathered}R_0=2^{-23},\quad \|w(0)\|_X\le2^{-32},\quad
+\|w(t)\|_X\le205e^{-2^{-16}t}\|w(0)\|_X\quad(t\ge0).\end{gathered}\tag{19}
+\end{equation}
+
+The initial radius is about \(2.32831\times10^{-10}\). The certificate covers all spatial modes and all forward times; beyond the interval computations, the two-component comparison matrix, the gains and the self-consistent radius are checked in exact rational arithmetic. Compared with an estimate that discards the initial-tail decay (Proposition 3), the initial radius is 256 times larger at the same rate and working ball; this ratio reflects reduced conservatism of the proof, not a change in the true basin. The norm is a dimensionless energy-coordinate norm and time is model time; the result provides an explicit local initial neighborhood rather than a global basin of attraction.
+
+A uniform extension to any starting time \(t_0\), relative to the same external forcing clock and the same half-damping parameter point, retains the radius \(2^{-32}\) and rate \(2^{-16}\) with gain 205 replaced by 256. The phase-zero bound (19) is retained. The uniform Jacobian bound also implies incremental decay between trajectories remaining in the radius \(2^{-23}\) working tube and uniqueness of the complete trajectory confined to that tube. Supplement Sections 14--16 supply the domain, causal-kernel and convex-segment arguments; they do not assume that the orbit belongs to the square of the generator domain (Fig.~\ref{fig:4}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig4.pdf}
+\caption{Public gains and initial radii of three comparison bounds for the same half-damping periodic orbit, phase zero, rate \(2^{-16}\) and working ball \(2^{-23}\). Initial-tail decay and bounded tail self-feedback are retained step by step. The final public radius is \(2^{-32}\) and the gain bound is 205. The comparison concerns proof conservatism.}\label{fig:4}
+\end{figure}
+
+\subsection{Strict Floquet growth margins}
+At this same half-damping point, define the maximum real Floquet growth rate \(\gamma_{\max}=T^{-1}\log\rho(M)\), where \(T=2\pi/\Omega\) and \(M\) is the true monodromy operator. Postprocessing the separated finite spectral disks yields the following two-sided outward-rounded intervals; the full-space entry is a one-sided guarantee obtained from the local attraction bound. The unit is the inverse of the model's dimensionless time (Table~\ref{tab:5}).
+
+\begin{table}[H]\centering\small
+\caption{Certified growth-rate bounds at half higher-mode damping.}\label{tab:5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Model} & \textbf{Maximum real Floquet growth rate} & \textbf{Unstable multipliers}\\\midrule
+Two modes & [8.62571,\allowbreak 8.62572] \(\times10^{-5}\) & 2\\
+Three modes & [-2.48130,\allowbreak -2.48129] \(\times10^{-5}\) & 0\\
+Eight modes & [-2.88266,\allowbreak -2.88259] \(\times10^{-5}\) & 0\\
+Full space & At most \allowbreak -1.52587890625\allowbreak  \(\times10^{-5}\) & 0\\
+\bottomrule\end{tabular}\end{table}
+The full-space bound is certified strictly negative whereas the two-mode value is positive; the derivation and high-precision checks are given in Supplementary Section 24.
+
+\subsection{Separating orbit correction from modal feedback}
+The half-damping point admits a more discriminating control. Keep the true full periodic orbit fixed, including its background strain and all spatial-tail contributions, and change only the permitted variational couplings. Here the third mode means the third coordinate of the fixed mixed basis in Section 2. These controls do not solve new nonlinear reduced orbits (Table~\ref{tab:7}).
+
+\begin{table}[H]\centering\small
+\caption{Orbit background and perturbation-space controls.}\label{tab:7}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Background orbit} & \textbf{Perturbation space or control} & \textbf{Unstable dimension}\\\midrule
+Independent two-mode orbit & Its own two-mode linearization & 2\\
+Independent three-mode orbit & Its own three-mode linearization & 0\\
+Full orbit & Projection to modes 1,\allowbreak 2 & 2\\
+Full orbit & Projection to modes 1,\allowbreak 2,\allowbreak 3 & 2\\
+Full orbit & Isolated mode 3 & 0\\
+Full orbit & All modes except 3, including the infinite tail & 2\\
+Full orbit & Original full variational system & 0\\
+\bottomrule\end{tabular}\end{table}
+The projected three-mode system has maximum Floquet growth in [2.44889518,\allowbreak 2.44889525] \(\times10^{-4}\) per unit model time, whereas the independent three-mode orbit has the negative interval listed in Table~\ref{tab:5} (Fig.~\ref{fig:5}). Thus the correct stability label of the independent three-mode ROM does not imply that a three-mode variational projection on the full orbit has the correct label.
+
+To certify the full-space deletion, let \(Q\) project onto the third mode's two energy coordinates and put \(P=I-Q\). Replace \(A(t)\) by \(PA(t)P+QA(t)Q\). The mode's self-stiffness and damping remain intact. The unbounded diagonal generator commutes with these projections. Moreover, the map \(B\mapsto PBP+QBQ\) is the average of \(B\) and \(UBU\), with \(U=P-Q\) an isometric reflection; its operator norm is at most that of \(B\). The certified true-orbit coefficient error therefore remains a valid bound. A new periodic graph, new flows at 128 and 160 bits, and recomputed infinite-tail residuals give two unstable directions, with a spectral comparison guard below 0.003993. The isolated third-mode block is stable, so the unstable directions belong to the full complementary space.
+
+The two controls answer different questions. Removing the third-mode coupling destabilizes the full variational system, but retaining only the first three perturbation modes also leaves instability. Combined with the stability of the independently solved three-mode orbit, this shows that the improvement in this example cannot be reduced simply to adding one feedback coordinate.
+
+For a supplementary linear coupling experiment define
+
+\begin{equation}
+\begin{gathered}A_\theta=PAP+QAQ+\theta(PAQ+QAP),\qquad 0\le\theta\le1.\end{gathered}\tag{20}
+\end{equation}
+
+All coefficients are evaluated on the same full orbit. A bound of 0.650419 on the coupling norm, combined with full twisted-periodic inverse bounds, certifies that for \(\theta\in[0,2^{-16}]\) the unstable dimension is 2 and that the system is stable for \(\theta\in[1-2^{-19},1]\). The corresponding Neumann guards are below 0.375597 and 0.310970. Norm continuity and a compact spectral homotopy imply at least one unit-circle spectral contact between these bands, accompanied by a net change in unstable dimension. This guarantees the existence of a spectral contact and a net change in the endpoint unstable dimension, but it neither locates the contact nor excludes a neutral parameter interval or a real-multiplier crossing; hence no bifurcation conclusion is drawn. The compact approximation of the nonautonomous monodromy, the parameter-continuity bound and the domain-preserving periodic shear are proved in the technical supplement.
+
+A separate numerical control reconstructs the projected tangent matrices by complex-step differentiation of the nonlinear force and integrates them with DOP853. Their monodromy matrices differ from the interval-flow midpoints by about \(10^{-15}\), with matching labels. This check serves as numerical corroboration and does not replace the interval certificates.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig5.pdf}
+\caption{Half-damping point. Blue bars use independently solved nonlinear ROM orbits; orange bars project the linearization on the true full orbit. The certified growth intervals are narrower than the plotted error-bar caps. All rates use model time. The different signs for three modes demonstrate that background-orbit correction and perturbation-space restriction are distinct operations.}\label{fig:5}
+\end{figure}
+
+\subsection{Two-factor background controls}\label{sec:twofactor}
+The two parts of the projected coefficient, the rank-one term \(vv^T\) and the strain term \(SD\), can also be varied separately. Before any calculation, we fixed four combinations using the certified full and three-mode periodic backgrounds at the half-damping point, always retaining the same three perturbation modes. Both cross combinations use mixed coefficients that need not arise from a nonlinear orbit. Each background's certified error is propagated into its selected coefficient part (Table~\ref{tab:8}).
+
+\begin{table}[H]\centering\small
+\caption{Two-factor coefficient controls at half higher-mode damping.}\label{tab:8}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Rank-one term from} & \textbf{Strain term from} & \textbf{Unstable dimension} & \textbf{Maximum growth interval (\(\times10^{-4}\) per unit model time)}\\\midrule
+Full orbit & Full orbit & 2 & [2.44889518, 2.44889525]\\
+Full orbit & Three-mode orbit & 2 & [1.27158018, 1.27158026]\\
+Three-mode orbit & Full orbit & 2 & [0.89504015, 0.89504023]\\
+Three-mode orbit & Three-mode orbit & 0 & [-0.24812974, -0.24812973]\\
+\bottomrule\end{tabular}\end{table}
+Neither replacement alone stabilizes this projected system; both replacements together do. At the coefficient level the mixed difference \(A_{11}-A_{01}-A_{10}+A_{00}\) vanishes exactly. The corresponding contrast in maximum Floquet growth is strictly positive, in [3.4144975,\allowbreak 3.4145172] \(\times10^{-6}\) per unit model time. Thus additivity of the coefficient changes does not imply additivity of the growth-rate changes. Interval flows at 128 and 160 bits, Liouville checks and exact disk-separation arithmetic support all four classifications; the perturbation space of this control is three-mode.
+
+A post-hoc exact rational analysis of these four prescribed corners gives the proportions in Table~\ref{tab:p3b}. Let \(\gamma_{ij}\) denote the maximum growth rate when index \(i\) selects the rank-one background and index \(j\) the strain background, with 0 denoting the full orbit and 1 the three-mode orbit; define \(\Delta\gamma=\gamma_{00}-\gamma_{11}>0\). The rank-one difference is larger in both specified orders. These proportions depend on the replacement order and do not constitute a unique causal allocation. Because the mixed contrast is positive, the combined reduction is slightly smaller than the sum of the two single replacements measured at the full background. That both changes are needed to cross the stability threshold therefore does not imply superadditive synergy.
+\begin{table}[H]\centering\small\caption{Named finite-difference contributions to the net growth reduction from the full to the three-mode background}\label{tab:p3b}\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.68\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}}\toprule Component & Share of net growth reduction \\ \midrule Positive mixed contrast & [1.26602\%,\allowbreak 1.26604\%] \\ Rank-one contribution, rank-first: \((\gamma_{00}-\gamma_{10})/\Delta\gamma\) & \(\approx57.61367\%\) \\ Rank-one contribution, rank-second: \((\gamma_{01}-\gamma_{11})/\Delta\gamma\) & \(\approx56.34764\%\) \\ Strain contributions & Complementary ordered differences \\ \bottomrule\end{tabular}\end{table}
+
+For this half-damping two-factor control, an isolated same-implementation replay checked 72 scientific input hashes before and after and freshly integrated the four six-dimensional flows at 160 bits. A separate pointwise assembly with DOP853 reproduced all eight diagnostic growth estimates inside their certified intervals; its largest monodromy-entry discrepancy was \(1.05\times10^{-11}\). These checks share candidate orbits and basis constants and provide numerical corroboration rather than additional interval certificates.
+
+The three unstable controls have certified maximal multiplier moduli near 1.00007800, 1.00004050 and 1.00002851. Every point of all six spectral disks for each of these controls has modulus strictly less than 1.01. In Section 3.6 of [5], an orbit is classified as unstable when the magnitude of its largest Floquet multiplier exceeds 1.01, as a tolerance for numerical error. Under that criterion, the weak instabilities considered here would remain unflagged. This reflects different numerical classification tolerances; a smaller tolerance would detect them.
+
+\subsection{Two-factor mechanism at the frequency-reduced condition}
+We repeated the four coefficient controls at the certified frequency-reduced condition, fixing the cases and computational settings before calculating their outcomes (Table~\ref{tab:p3c}, Fig.~\ref{fig:6}). Thus joint threshold crossing transfers to this second selected condition, while its relative nonadditivity is not constant. Two arithmetic precisions certify all four systems, and a separate pointwise assembly with DOP853 reproduces all eight diagnostic growth estimates inside their certified intervals.
+\begin{table}[H]\centering\small\caption{Two-factor coefficient controls at the frequency-reduced condition}\label{tab:p3c}\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.50\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.50\linewidth-2\tabcolsep\relax}}\toprule Item & Result \\ \midrule Unstable counts (Full/Full, Full/ROM, ROM/Full, ROM/ROM; rank-one source/strain source) & 2, 2, 2, 0 (as at the half-damping condition) \\ Positive corner contrast enclosure & [4.3640246,\allowbreak 4.3640301] \(\times10^{-6}\) \\ Share of total growth reduction & [2.2357597\%,\allowbreak 2.2357626\%] \\ Earlier condition, for comparison & [1.26602\%,\allowbreak 1.26604\%] \\ \bottomrule\end{tabular}\end{table}
+
+Because the two conditions differ simultaneously in forcing amplitude, frequency and higher-mode damping, this check cannot isolate a frequency effect, and mixed coefficients need not correspond to nonlinear periodic solutions. Supplement Section 17 lists all intervals and the test protocol.
+
+For this frequency-reduced condition, a different numerical implementation reconstructed the strain and rank-one terms pointwise from candidate displacements and analytic tail moments and used DOP853 instead of Fourier-product Taylor integration. All eight runs at two prescribed tolerances reproduced the labels, and every growth estimate lay inside the corresponding certified interval; the largest monodromy-entry discrepancy was below \(1.040\times10^{-11}\). Candidate orbits and basis constants remain shared, so these checks are numerical corroboration rather than new interval certificates.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig6.pdf}
+\caption{Growth rates of the four coefficient controls at two selected conditions. Interval bars are narrower than the markers; the dashed line denotes zero growth. The labels identify the source of the rank-one and strain-dependent terms. Each isolated replacement remains unstable, while the combined replacement is stable. This is a discrete control comparison; the two conditions differ in multiple parameters, so the figure does not represent an isolated frequency effect.}\label{fig:6}
+\end{figure}
+
+\subsection{Stability sign, margin error and local curvature}
+Let \(\mu,\nu\in[0,1]\) be the affine replacement weights of the rank-one and strain-dependent coefficients, respectively, and let \(\gamma(\mu,\nu)\) be the maximum Floquet growth rate. The two true backgrounds, forcing period, physical parameters and six perturbation coordinates remain fixed. At the full/full corner a unique simple unstable conjugate pair dominates and is separated from the rest of the spectrum, giving a locally smooth growth rate for real coefficient weights near the origin. At both conditions both partial derivatives are certified negative, with the rank-one derivative strictly more negative.
+
+Along \(\mu=\nu=\sigma\), write \(g(\sigma)=\gamma(\sigma,\sigma)\). Compare the actual joint-corner rate \(g(1)\) with the unit-step estimates
+
+\begin{equation*}
+\begin{gathered}L_1=g(0)+g'(0),\qquad L_2=L_1+g''(0)/2.\end{gathered}
+\end{equation*}
+
+All three rates are strictly negative at both conditions. Nevertheless, both estimates overstate the stable-margin magnitude (Table~\ref{tab:9}).
+
+\begin{table}[H]\centering\small
+\caption{Endpoint errors of local linear and quadratic estimates.}\label{tab:9}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Linear margin excess} & \textbf{Quadratic margin excess} & \textbf{Endpoint error reduction}\\\midrule
+Half higher-mode damping & [24.64\%,\allowbreak 24.65\%] & [7.01\%,\allowbreak 7.02\%] & [71.54\%,\allowbreak 71.55\%]\\
+Frequency reduced by 0.2\% & [57.76\%,\allowbreak 57.77\%] & [3.82\%,\allowbreak 3.83\%] & [93.38\%,\allowbreak 93.39\%]\\
+\bottomrule\end{tabular}\end{table}
+Margin excess is normalized by the actual stable margin \(-g(1)\). Error reduction compares the absolute endpoint errors of \(L_2\) and \(L_1\). These are outward-rounded interval enclosures. The second directional derivative is positive at each condition: local curvature accounts for much, but not all, of the first-order endpoint error (Fig.~\ref{fig:7}).
+
+Second-order augmented flows include the true-background errors. Two complex determinant expansions evaluate the spectral derivatives, with exact rational algebra and known nonreal-derivative checks. Supplement Sections 18--21 provide the construction and tighter intervals. These results are restricted to the specified endpoint comparison; the phase-resolved curves are numerical interpretations.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{assets/fig7.pdf}
+\caption{Certified margin excesses at two specified endpoints of the fixed six-dimensional coefficient controls. Percentages use the actual stable-margin magnitude as denominator; interval widths are visually unresolved. Quadratic estimates reduce the endpoint errors but still overstate the margins.}\label{fig:7}
+\end{figure}
+
+\subsection{A unique crossing along each coefficient path}
+For each condition, consider the same affine family \(A_\sigma=A_{00}+\sigma(R+S)\), with \(0\le\sigma\le1\). Taking the true flow at the origin and its first two parameter derivatives as input, a time-ordered parameter expansion gives a uniform matrix Taylor remainder, which extends the certified derivatives at zero to interval enclosures along the whole path. On every closed subinterval, six disjoint spectral disks isolate one simple dominant nonreal conjugate pair, while the other four multipliers remain strictly inside the unit circle. Thus branch switching along these two paths cannot account for the endpoint margin discrepancies of the preceding subsection.
+
+The derivative of the dominant growth rate is strictly negative throughout each path. The bounds in Table~\ref{tab:10} are rounded outward.
+
+\begin{table}[H]\centering\small
+\caption{Uniform derivative bounds and the unique crossing locations.}\label{tab:10}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Uniform bound on \(g'(\sigma)\)} & \textbf{Unique crossing \(\sigma^{*}\)}\\\midrule
+Half higher-mode damping & [-0.000315,\allowbreak -0.000221] & [0.905518,\allowbreak 0.905580]\\
+Frequency reduced by 0.2\% & [-0.000220,\allowbreak -0.000171] & [0.919171,\allowbreak 0.919233]\\
+\bottomrule\end{tabular}\end{table}
+The endpoint signs give existence; the uniform derivative bounds give uniqueness and transversality. Direct validated flows bracket each crossing in a rational interval of width exactly 1/16384 before decimal rounding.
+
+The dominant growth rate is also strictly convex along both paths: uniformly, \(8.2\times10^{-6}\le g''\le2.00\times10^{-5}\) at half damping and \(1.60\times10^{-5}\le g''\le1.96\times10^{-5}\) at reduced frequency. Thus
+
+\begin{equation*}
+\begin{gathered}g(1)-g(0)-g'(0)=\int_0^1(1-s)g''(s)\,ds>0.\end{gathered}
+\end{equation*}
+
+This supplies a pathwise explanation of the optimistic linear stable-margin estimates. Positivity of \(g''\) alone does not determine the quadratic prediction error; its sign remains established by the endpoint comparison. Supplement Section 23 gives the normalized-eigenvector derivative calculation, its checks and its remaining verification limits.
+
+These are spectral conclusions on a six-dimensional coefficient interpolation, and \(\sigma\) does not correspond to a causal fraction or a modal retention percentage (see the limitations in Section~\ref{sec:discussion}). Supplement Section 22 gives the parameter remainder, full-path isolation and two derivative checks.
+
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+\subsection{Relation to existing mode-selection criteria}
+Mode-selection criteria based on static-condensation error [1] or spectral-submanifold curvature [2], and validation workflows based on response or orbit corrections [5,7], primarily measure how well a reduced model approximates the forced response. The present results show that such indicators can decouple from stability classification: the two-mode first-harmonic amplitude error is below 0.09\%, yet the Floquet spectral count differs from that of the full reference. Equation (5) explains why. Omitted feedback returns to the retained space through a dynamic inverse operator that depends on the spectral parameter, so its effect on the critical multipliers is not captured by the amplitude of the omitted coordinates or by a static correction alone. When a reduced model is used for stability assessment rather than only for response prediction, the acceptance criteria should therefore include the spectral count or the critical multipliers themselves.
+
+\subsection{Implications for reduced-order modelling practice}
+On the basis of these results, a reduced model intended for stability assessment can be accepted through the following procedure:
+\begin{enumerate}
+\item \textbf{Set three separate acceptance criteria.} Response error, spectral count (stability label) and stability margin should each have their own pass criterion. The two-mode first-harmonic amplitude error is below 0.09\%, yet its spectral count differs from that of the full reference (Table~\ref{tab:1}); response indicators cannot replace the other two.
+\item \textbf{Count the spectrum on the true orbit.} Spectral counts and margins should be computed for the certified true periodic orbit rather than from the numerical spectrum of a candidate; candidates from a standard fixed-Jacobian correction should be certified before they support a stability verdict (Table~\ref{tab:2}).
+\item \textbf{Match the numerical classification tolerance to the required resolution.} When critical multipliers lie close to the unit circle, a fixed tolerance such as 1.01 can miss weak instabilities; choose the tolerance accordingly (Section~\ref{sec:twofactor}).
+\item \textbf{Use second-order margin estimates for the verified coefficient directions.} For the two certified six-dimensional affine coefficient-interpolation controls at fixed physical parameters and forcing period, the convex dominant growth rate makes the first-order estimates optimistic: they overstate the margin by at least 24.64\% and 57.76\%, and the second-order term removes most, but not all, of this error (Table~\ref{tab:9}). This statement does not extend to arbitrary physical-parameter directions.
+\item \textbf{Distinguish common-orbit feedback removal from two-background coefficient replacement.} Table~\ref{tab:7} removes third-mode feedback on the fixed full orbit. Table~\ref{tab:8} instead selects the rank-one and strain terms independently from the full and independent three-mode backgrounds within the same three-dimensional perturbation space; its mixed corners need not correspond to a nonlinear orbit. Neither single replacement stabilizes that projection, whereas the joint replacement does. The controls are complementary but do not provide a unique additive causal decomposition.
+\end{enumerate}
+
+\subsection{Limitations}
+The conclusions are restricted to the specified dimensionless model, the specified periodic branch and a finite number of parameter conditions. First, the model has not been calibrated against the dimensions, material and damping of a real structure, so the local boundary displacement of about 0.2635\% cannot be interpreted directly as an engineering-identifiable quantity. Second, one condition of the transfer screen did not produce the prescribed crossing bracket; the corrective effect of the third mode is supported only for the remaining conditions and cannot be generalized to a universal minimal dimension. Third, the monotonicity and convexity along the coefficient paths are spectral statements about artificial six-dimensional affine coefficient interpolations whose intermediate operators need not correspond to nonlinear periodic solutions; they constitute neither a physical-parameter continuation nor a bifurcation analysis. Fourth, the orbit and interval-flow calculations on which the rigorous interval certificates depend use the same interval implementation; isolated reruns support verifiability but are not equivalent to independent implementations or an external mathematical review. The DOP853 calculations provide separate numerical corroboration, not interval certificates. The exact rational checks independently cover only the final algebraic layer: their input orbit, interval-flow, Green-inverse and reference-count enclosures remain trusted inputs. The verification scope of the convexity calculation is described in Supplement Section 23. Explicit Neimark-Sacker torus neighborhoods, quasiperiodicity and the first global loss of stability are outside the claims.
+
+In addition, the certified two-mode misclassification interval is narrow and lies near the selected local full-space stability boundary. The uniform upper bound on the real part of the selected spectral branch is about \(-5.49\times10^{-9}\), but this one-sided bound does not by itself provide a two-sided spectral enclosure or a quantitative distance to criticality, and it does not determine the interval width. The interval width should therefore not be extrapolated as a typical range of misclassification for truncated models in general. We conjecture that the interval could widen through the following mechanisms: omitted feedback returns to the retained space through a dynamic inverse operator that depends on the spectral parameter, and its amplification may grow as damping decreases; and when the critical multipliers lie closer to the unit circle, omitted feedback of comparable size may more readily cross the stability boundary. These conjectures have not been tested by the present computations; they could be examined by systematically scanning the damping parameter and by repeating the same certified comparison on further structural models and periodic branches.
+
+\FloatBarrier
+\Needspace{10\baselineskip}
+\section{Conclusions}\label{sec:conclusion}
+Using a rigorous a posteriori reference that includes an infinite spatial tail, we examined the response, stability classification and stability margin of two- and three-mode truncations of a forced, damped arch energy model. The main conclusions are as follows.
+
+(1) An accurate response does not guarantee a correct stability classification. On a near-critical, narrow closed forcing interval of positive length on the specified periodic branch, the two-mode model has a first-harmonic amplitude error below 0.089872\% and a full-period energy-waveform error below 0.742981\%, yet it has two unstable Floquet multipliers while the full reference is stable.
+
+(2) The role of the third mode can be quantified. Restoring the third mode reduces the selected local boundary displacement by at least 74.6342\%, and a standard fixed-Jacobian correction also recovers the corresponding certified orbit. In the two specified four-corner coefficient controls, joint replacement of the rank-one and strain backgrounds stabilizes the three-mode projection, whereas either single replacement is insufficient; this conclusion is confined to those controls.
+
+(3) A correct stability verdict can still be accompanied by an overstated margin. Along the two six-dimensional affine coefficient-interpolation controls at fixed physical parameters and forcing period, the dominant growth rate is strictly decreasing and strictly convex, with a unique transverse spectral crossing; intermediate operators need not correspond to nonlinear periodic orbits. Convexity causes the linear estimates to overstate the endpoint stability margins by at least 24.64\% and 57.76\%, while the quadratic estimates reduce the endpoint errors by at least 71.54\% and 93.38\%.
+
+Accordingly, reduced models used for stability assessment should treat the spectral count and the stability margin as independent acceptance criteria. Extending the present validation framework to physical-parameter continuation, experimentally calibrated structural models and higher-dimensional truncations is left for future work.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+The public reproduction materials are available in the accompanying GitHub repository (\href{https://github.com/lihaoqi2302-debug/forced-arch-stability/releases/tag/v1.0.0}{release v1.0.0}). They include selected research code, frozen numerical inputs, verification scripts, certificate outputs and SHA-256 manifests. The repository README describes the available checks and their scope.
+
+\section*{Author contributions}
+The author is solely responsible for all aspects of this work, including conceptualization, methodology, software, validation, formal analysis and writing.
+
+\section*{Declaration of competing interests}
+The author declares no competing interests.
+
+\FloatBarrier\begingroup\small\linespread{1.0}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Nicolaidou E, Hill TL, Neild SA. Detecting internal resonances during model reduction. \emph{Proceedings of the Royal Society A} 477 (2021), 20210215. \url{https://doi.org/10.1098/rspa.2021.0215}.
+\bibitem{ref2} Buza G, Jain S, Haller G. Using spectral submanifolds for optimal mode selection in nonlinear model reduction. \emph{Proceedings of the Royal Society A} 477 (2021), 20200725. \url{https://doi.org/10.1098/rspa.2020.0725}.
+\bibitem{ref3} Nicolaidou E, Hill TL, Neild SA. Nonlinear mapping of non-conservative forces for reduced-order modelling. \emph{Proceedings of the Royal Society A} 478 (2022), 20220522. \url{https://doi.org/10.1098/rspa.2022.0522}.
+\bibitem{ref4} Woiwode L, Krack M. Are Chebyshev-based stability analysis and Urabe's error bound useful features for Harmonic Balance? \emph{Mechanical Systems and Signal Processing} 194 (2023), 110265. \url{https://doi.org/10.1016/j.ymssp.2023.110265}.
+\bibitem{ref5} de Bono M, Hill TL, Groh RMJ. Evaluating applied force reduced-order models: validation. \emph{Nonlinear Dynamics} 114 (2026), 1007. \url{https://doi.org/10.1007/s11071-026-12844-7}.
+\bibitem{ref6} Bayer F, Leine RI. Explicit Error Bounds and Guaranteed Convergence of the Koopman-Hill Projection Stability Method for Linear Time-Periodic Dynamics. \emph{Journal of Nonlinear Science} 36 (2026), 64. \url{https://doi.org/10.1007/s00332-026-10287-3}.
+\bibitem{ref7} Xiao X, Hill TL, Neild SA. Ensuring the accuracy of indirect nonlinear dynamic reduced-order models. \emph{Nonlinear Dynamics} 112 (2024), 1997-2019. \url{https://doi.org/10.1007/s11071-023-09094-2}.
+\bibitem{ref8} Arioli G, Koch H. Spectral stability for the wave equation with periodic forcing. \emph{Journal of Differential Equations} 265(6) (2018), 2470–2501. \url{https://doi.org/10.1016/j.jde.2018.04.040}.
+\bibitem{ref9} Touzé C, Vizzaccaro A, Thomas O. Model order reduction methods for geometrically nonlinear structures: a review of nonlinear techniques. \emph{Nonlinear Dynamics} 105 (2021), 1141–1190. \url{https://doi.org/10.1007/s11071-021-06693-9}.
+\bibitem{ref10} Mignolet MP, Przekop A, Rizzi SA, Spottswood SM. A review of indirect/non-intrusive reduced order modeling of nonlinear geometric structures. \emph{Journal of Sound and Vibration} 332 (2013), 2437–2460. \url{https://doi.org/10.1016/j.jsv.2012.10.017}.
+\bibitem{ref11} Shaw SW, Pierre C. Normal modes for non-linear vibratory systems. \emph{Journal of Sound and Vibration} 164 (1993), 85–124. \url{https://doi.org/10.1006/jsvi.1993.1198}.
+\bibitem{ref12} Kerschen G, Peeters M, Golinval JC, Vakakis AF. Nonlinear normal modes, Part I: A useful framework for the structural dynamicist. \emph{Mechanical Systems and Signal Processing} 23 (2009), 170–194. \url{https://doi.org/10.1016/j.ymssp.2008.04.002}.
+\bibitem{ref13} Haller G, Ponsioen S. Nonlinear normal modes and spectral submanifolds: existence, uniqueness and use in model reduction. \emph{Nonlinear Dynamics} 86 (2016), 1493–1534. \url{https://doi.org/10.1007/s11071-016-2974-z}.
+\bibitem{ref14} Jain S, Haller G. How to compute invariant manifolds and their reduced dynamics in high-dimensional finite element models. \emph{Nonlinear Dynamics} 107 (2022), 1417–1450. \url{https://doi.org/10.1007/s11071-021-06957-4}.
+\bibitem{ref15} Breunung T, Haller G. Explicit backbone curves from spectral submanifolds of forced-damped nonlinear mechanical systems. \emph{Proceedings of the Royal Society A} 474 (2018), 20180083. \url{https://doi.org/10.1098/rspa.2018.0083}.
+\bibitem{ref16} Lacarbonara W, Rega G, Nayfeh AH. Resonant non-linear normal modes. Part I: analytical treatment for structural one-dimensional systems. \emph{International Journal of Non-Linear Mechanics} 38 (2003), 851–872. \url{https://doi.org/10.1016/S0020-7462(02)00033-1}.
+\bibitem{ref17} Rega G, Lacarbonara W, Nayfeh AH. Reduction methods for nonlinear vibrations of spatially continuous systems with initial curvature. In: \emph{IUTAM Symposium on Recent Developments in Non-linear Oscillations of Mechanical Systems}, Solid Mechanics and Its Applications 77, Springer (2000), 235–246. \url{https://doi.org/10.1007/978-94-011-4150-5_24}.
+\bibitem{ref18} Hill GW. On the part of the motion of the lunar perigee which is a function of the mean motions of the sun and moon. \emph{Acta Mathematica} 8 (1886), 1–36. \url{https://doi.org/10.1007/BF02417081}.
+\bibitem{ref19} Lazarus A, Thomas O. A harmonic-based method for computing the stability of periodic solutions of dynamical systems. \emph{Comptes Rendus Mécanique} 338 (2010), 510–517. \url{https://doi.org/10.1016/j.crme.2010.07.020}.
+\bibitem{ref20} Peletan L, Baguet S, Torkhani M, Jacquet-Richardet G. A comparison of stability computational methods for periodic solution of nonlinear problems with application to rotordynamics. \emph{Nonlinear Dynamics} 72 (2013), 671–682. \url{https://doi.org/10.1007/s11071-012-0744-0}.
+\bibitem{ref21} Detroux T, Renson L, Masset L, Kerschen G. The harmonic balance method for bifurcation analysis of large-scale nonlinear mechanical systems. \emph{Computer Methods in Applied Mechanics and Engineering} 296 (2015), 18–38. \url{https://doi.org/10.1016/j.cma.2015.07.017}.
+\bibitem{ref22} Krack M, Gross J. \emph{Harmonic Balance for Nonlinear Vibration Problems}. Springer, Cham (2019). \url{https://doi.org/10.1007/978-3-030-14023-6}.
+\bibitem{ref23} van den Berg JB, Lessard JP. Rigorous numerics in dynamics. \emph{Notices of the American Mathematical Society} 62 (2015), 1057–1061. \url{https://doi.org/10.1090/noti1276}.
+\bibitem{ref24} Rump SM. Verification methods: rigorous results using floating-point arithmetic. \emph{Acta Numerica} 19 (2010), 287–449. \url{https://doi.org/10.1017/S096249291000005X}.
+\bibitem{ref25} Nakao MT, Plum M, Watanabe Y. \emph{Numerical Verification Methods and Computer-Assisted Proofs for Partial Differential Equations}. Springer, Singapore (2019). \url{https://doi.org/10.1007/978-981-13-7669-6}.
+\bibitem{ref26} Figueras JL, Haro A, Luque A. Rigorous computer-assisted application of KAM theory: a modern approach. \emph{Foundations of Computational Mathematics} 17 (2017), 1123–1193. \url{https://doi.org/10.1007/s10208-016-9339-3}.
+\bibitem{ref27} Lessard JP, Mireles James JD. Computer assisted Fourier analysis in sequence spaces of varying regularity. \emph{SIAM Journal on Mathematical Analysis} 49 (2017), 530–561. \url{https://doi.org/10.1137/16M1056006}.
+\bibitem{ref28} Kato T. \emph{Perturbation Theory for Linear Operators}. Springer, Berlin (1966; reprint 1995).
+\bibitem{ref29} Pazy A. \emph{Semigroups of Linear Operators and Applications to Partial Differential Equations}. Springer, New York (1983). \url{https://doi.org/10.1007/978-1-4612-5561-1}.
+\bibitem{ref30} Guckenheimer J, Holmes P. \emph{Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields}. Springer, New York (1983). \url{https://doi.org/10.1007/978-1-4612-1140-2}.
+\bibitem{ref31} Seydel R. \emph{Practical Bifurcation and Stability Analysis}, 3rd ed. Springer, New York (2010). \url{https://doi.org/10.1007/978-1-4419-1740-9}.
+\end{thebibliography}\endgroup
+\end{document}

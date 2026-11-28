@@ -1,0 +1,98 @@
+{
+  "precision_bits": 128,
+  "full_space_count_bridges": {
+    "center": {
+      "tail_guard_upper": 0.008671034741781394,
+      "tail_Green_upper": 0.6657166462369539,
+      "full_space_comparison_guard_upper": 0.24660230415910048,
+      "passed": true,
+      "old139_Green_and_old_full_count_not_inputs": true
+    },
+    "uniform": {
+      "tail_guard_upper": 0.008671034741781394,
+      "tail_Green_upper": 0.6657166462369539,
+      "full_space_comparison_guard_upper": 0.24660230415910048,
+      "passed": true,
+      "old139_Green_and_old_full_count_not_inputs": true
+    },
+    "lower": {
+      "tail_guard_upper": 0.008677529086187314,
+      "tail_Green_upper": 0.6657210044828042,
+      "full_space_comparison_guard_upper": 0.43345608182029227,
+      "passed": true,
+      "old139_Green_and_old_full_count_not_inputs": true
+    },
+    "upper": {
+      "tail_guard_upper": 0.00867752915885842,
+      "tail_Green_upper": 0.6657210105157979,
+      "full_space_comparison_guard_upper": 0.43572987926048046,
+      "passed": true,
+      "old139_Green_and_old_full_count_not_inputs": true
+    }
+  },
+  "right_of_minus003_count": 2,
+  "same_selected_upper_halfstrip_branch": true,
+  "unique_transverse_crossing_in108_box": true,
+  "derivative_real_interval_exact_dyadics": [
+    [
+      -131772036960523519319459797482790049941,
+      -128
+    ],
+    [
+      -244313198601186038995003605409851853719,
+      -129
+    ]
+  ],
+  "derivative_display_bounds": [
+    -0.38724321260860267,
+    -0.3589859809837722
+  ],
+  "crossing_bracket_exact_dyadics": [
+    [
+      13205301126888074987384516968215634207,
+      -126
+    ],
+    [
+      211285567840540663531493225161674188795,
+      -130
+    ]
+  ],
+  "endpoint_real_intervals_exact_dyadics": {
+    "lower": [
+      [
+        282609914257804414897643446830545320517,
+        -151
+      ],
+      [
+        150324958859003964755593269504629367517,
+        -150
+      ]
+    ],
+    "upper": [
+      [
+        -304106805517979946379415766002929034689,
+        -151
+      ],
+      [
+        -143026786967078102424138787218230054175,
+        -150
+      ]
+    ]
+  },
+  "lower_endpoint_has_unstable_pair_upper_endpoint_all_Floquet_exponents_negative": true,
+  "other_spectrum_left_of_minus003_within_this_certified_box": true,
+  "spectral_stage_Taylor_flow_values_not_required": true,
+  "still_shared": [
+    "complete97 periodic orbit family and certification",
+    "108 search box",
+    "138 and144 reference construction",
+    "145/148 complex candidates",
+    "147/148 complete-space source bounds",
+    "149 tangent residual"
+  ],
+  "not_end_to_end_independent_ROM": true,
+  "not_original_author_full_workflow": true,
+  "no_global_first_instability_or_torus_or_speed_claim": true,
+  "self_review_not_external": true,
+  "seconds": 0.0031960999999682826
+}

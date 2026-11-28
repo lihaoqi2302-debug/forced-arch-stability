@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.85]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,longtable,caption,float,placeins}
+\usepackage{enumitem,titlesec,fancyhdr,xcolor,needspace}\usepackage{indentfirst}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\urlstyle{same}
+\definecolor{rulegray}{gray}{0.65}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus 1pt}
+\linespread{1.10}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\setlength{\LTpre}{9pt}\setlength{\LTpost}{9pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.65em}{}
+\titlespacing{\section}{0pt}{17pt}{7pt}
+\titlespacing{\subsection}{0pt}{12pt}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Full-space controls, local attraction, and path sensitivity}
+\fancyhead[R]{\small Technical supplement}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{pdftitle={Technical Supplement: Full-Space Controls, Local Attraction, and Coefficient-Path Sensitivity},pdfauthor={Haoqi Li}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Technical Supplement: Full-Space Controls, Local Attraction, and Coefficient-Path Sensitivity\par}
+\vspace{8pt}
+{\large Haoqi Li\par}\vspace{3pt}
+{\small School of Civil Engineering, Henan Polytechnic University, Jiaozuo 454003, Henan, China\par}
+{\small Email: \href{mailto:lihaoqi2302@gmail.com}{lihaoqi2302@gmail.com}\quad ORCID: \href{https://orcid.org/0009-0009-6241-4595}{0009-0009-6241-4595}\par}
+\end{center}
+\vspace{4pt}
+
+\textbf{Supplement to Response accuracy and stability misclassification in a forced arch energy model}
+
+This supplement gives the fixed-orbit controls and the domain and local-attraction estimates needed for their interpretation. It is a self-contained account of the operator manipulations and norm estimates, conditional on the certified full periodic orbit and endpoint graph estimates of the main manuscript, whose base existence proof it complements.
+
+\FloatBarrier
+\section{Fixed model, orbit and coordinate conventions}
+The parameter point has half high-mode damping, with forcing \(F=1399766066123223\,2^{-53}\), frequency \(\Omega=19.726929219956208\) as the recorded binary input, and high-mode damping ratio \(0.001\). Let \(p(t)\) be the certified full periodic orbit, of period \(T=2\pi/\Omega\). The energy coordinates are \(y=(Wq,\dot q)\), and the Hilbert norm is the Euclidean sum over all spatial modes. Time is model time, not calibrated seconds.
+
+The first eight spatial basis vectors underwent a fixed orthogonal modal transformation; later vectors retain the sine basis. Thus the third modal coordinate is not the third raw sine coefficient. Write \(H\) for the geometric coupling vector and \(H_{b}\) for the finite rank stiffness correction. They agree in the first eight coordinates, but \((H_b)_n=0\) for \(n\ge9\), whereas \(H\) generally has a nonzero odd tail. The transformed head matrix \(D\) need not be diagonal.
+
+The variational operator has a common-domain decomposition \(A(t)=A_0+B(t)\), with diagonal unbounded generator \(A_{0}\) and bounded periodic \(B(t)\). Its finite coefficient formula, in interleaved energy coordinates, is
+
+\begin{equation}
+\begin{gathered}B_{2i,2j-1}(t)=-\frac{v_i(t)v_j(t)+S(t)D_{ij}-(H_b)_i(H_b)_j}{\omega_j},\qquad v=H+Dq.\end{gathered}\tag{1}
+\end{equation}
+
+All background quantities are evaluated on the same full orbit. The original orbit error is propagated to a uniform bound on the difference between the exact variational coefficient and its Fourier-tail candidate. The accepted upper bound is approximately \(8.10414\times10^{-15}\); the machine-readable certificate supplies the outward-rounded value used in calculations.
+
+\FloatBarrier
+\section{Orthogonal deletion preserves the coefficient error bound}
+Let \(Q\) be the orthogonal projection onto the two energy coordinates of mode \(3\), and let \(P=I-Q\). Define the decoupled operator and its linear coupling family by
+
+\begin{equation}
+\begin{gathered}A_{\rm d}=PAP+QAQ,\qquad A_\theta=A_{\rm d}+\theta(PAQ+QAP),\quad 0\le\theta\le1.\end{gathered}\tag{2}
+\end{equation}
+
+The self stiffness and damping of mode 3 are retained. In particular, its \(v_3^2\) term must not be removed. These are interventions on a linear variational system, not newly solved nonlinear reduced models or a continuation in a physical forcing parameter.
+
+\textbf{Proposition 1 (error contraction).} Both the diagonal-block map \(E(R)=PRP+QRQ\) and the cross-block map \(O(R)=PRQ+QRP\) have operator norm at most one as maps on bounded operators on the energy Hilbert space.
+
+To prove this, set \(U=P-Q\). It is an isometric self-adjoint reflection. Then
+
+\begin{equation}
+\begin{gathered}E(R)=\frac{R+URU}{2},\qquad O(R)=\frac{R-URU}{2}.\end{gathered}\tag{3}
+\end{equation}
+
+The triangle inequality gives both bounds, without requiring \(R\) to be self-adjoint. Consequently, the original true-orbit coefficient error remains a valid bound after deletion and in the cross-coupling norm. The projections preserve the domain of \(A_{0}\) and commute with it. Thus the intervention changes only bounded terms and retains the original domain. The strongly continuous evolution and positive-time compactness arguments of the base proof apply through bounded perturbation, with the same restrictions.
+
+\FloatBarrier
+\section{The recomputed graph corresponds to the stated intervention}
+The spectral head contains modes 1 through 8; the tail contains every mode from 9 onward. The tail self operator is unchanged by deletion of mode 3. Only two head-to-tail columns and the corresponding tail-to-head rows are deleted. The head self operator becomes a direct sum of the third-mode block and the remaining head coordinates.
+
+In the periodic graph construction, the two columns driven by the isolated mode are initialized to zero. Differentiation, multiplication by the block-diagonal reference, scalar Fourier convolution and the graph updates preserve these zero columns. The implementation checks exact zeros in every finite-tail graph row and every analytic-tail power coefficient after graph construction. A ball merely containing zero is insufficient for that check.
+
+The third-mode self term is formed from the original head driving vector before cross blocks are masked. The tail driving vector is separately masked. This distinction prevents the accidental deletion of the self term in (1). An independent closed-form check of the third-mode self coefficient is also performed.
+
+All finite-tail and infinite-tail graph residuals are recomputed. The undeleted head-from-tail norm estimate includes the deleted row and therefore remains a conservative upper bound. The true-orbit error is multiplied by the same shear norm factors as in the base graph proof. Fresh 128- and 160-bit integrations, rather than reused original full-system flows, produce the new reference monodromy matrices. Liouville's determinant identity is checked as a consistency test, not as a substitute for a spectral count.
+
+The complete-space comparison guard is below \(0.003993\) and the tail guard below \(0.018077\). Both precisions certify two unstable directions for \(A_{d}\). The mode-\(3\) block alone is stable. Since \(A_{d}\) is an exact direct sum on \(PX\) and \(QX\), the two unstable directions belong to the full complementary space \(PX\). The statement concerns this orbit, parameter point and specified deletion.
+
+\FloatBarrier
+\section{A uniform bound on the complete twisted inverse}
+For a purely imaginary spectral parameter, apply the periodic graph shear. Let \(\Gamma\) bound the head reference twisted inverse and let \(G_T\) bound the tail inverse after its self-feedback has been included. Let \(e\), \(b\) and \(r\) bound, respectively, the head self-error, tail-to-head coupling and head-to-tail residual. Denote component solution norms by \(u_H,u_T\) and forcing norms by \(F_H,F_T\), all using time suprema. Then
+
+\begin{equation}
+\begin{gathered}u_H\le\Gamma(F_H+e u_H+b u_T),\qquad u_T\le G_T(F_T+r u_H).\end{gathered}\tag{4}
+\end{equation}
+
+Suppose \(\kappa=\Gamma(e+bG_Tr)<1\). Define nonnegative coefficients, distinct from the geometric parameter \(a\):
+
+\begin{equation}
+\begin{gathered}A_{HH}=\frac{\Gamma}{1-\kappa},\quad A_{HT}=A_{HH} bG_T,\\[3pt]A_{TH}=G_Tr A_{HH},\quad A_{TT}=G_T+G_Tr A_{HT}.\end{gathered}\tag{5}
+\end{equation}
+
+Substitution in (4) bounds the head solution by \(A_{HH}F_H+A_{HT}F_T\) and the tail solution by \(A_{TH}F_H+A_{TT}F_T\). Each component supremum of the transformed forcing is at most its full energy supremum. If \(g\) bounds the periodic graph, both shear and inverse have norm at most \(1+g\). Therefore a valid full-space twisted-inverse bound is
+
+\begin{equation}
+\begin{gathered}G_{\rm full}=(1+g)^2\sqrt{(A_{HH}+A_{HT})^2+(A_{TH}+A_{TT})^2}.\end{gathered}\tag{6}
+\end{equation}
+
+This bound uses row sums deliberately. The Euclidean norm of the two component suprema can exceed the supremum of the joint Euclidean norm. For example, take the periodic input \(f(t)=(\cos^2t,\sin^2t)\). Two scalar operators of norm one evaluate the first component at zero and the second at \(\pi/2\), then return constants. The input joint supremum is one, whereas the output is \((1,1)\), of norm \(\sqrt{2}\). Merely using the spectral norm of the scalar gain matrix \(I\) would therefore fail; the example is a functional-norm counterexample.
+
+The bounds in (4)-(6) hold uniformly along the whole imaginary spectral direction. The final graph's tail inverse and residual bounds are reused only as certified inputs; the full inverse in (6) is recomputed.
+
+\FloatBarrier
+\section{Coupling norm including every tail mode}
+Let \(C=PAQ+QAP\). Its only nonzero cross blocks map the third position coordinate into complementary velocities and complementary positions into the third velocity. The input and output subspaces of these two blocks are orthogonal, so the operator norm is the maximum of the row and column norms.
+
+For modes \(1\) through \(24\), use the complete coefficient (1), including all head \(D\) entries. For tail modes \(n\ge25\), the untransformed frequencies are \(\omega_n=(n\pi)^2\), and the geometric coefficient is \(H_n=16\sqrt{2}a/(n\pi)\) for odd \(n\) and zero for even \(n\). The Fourier-tail candidate has
+
+\begin{equation}
+\begin{gathered}v_n=H_n\sum_{j\ge0}\frac{t_j(t)}{\omega_n^j},\qquad t_0=1.\end{gathered}\tag{7}
+\end{equation}
+
+Because \((H_b)_n=0\) in this tail, set \(p_j=v_3t_j\), including \(p_0=v_3\). Subtracting \((H_b)_3\) from \(p_{0}\) would be incorrect. Cross entries of \(D\) between this tail and mode \(3\) vanish by the fixed basis construction. Define the exact odd-tail sums
+
+\begin{equation}
+\begin{gathered}C_p(j)=\frac{512a^2}{\pi^{2j+2}2^{2j+2}}\zeta(2j+2,25/2).\end{gathered}\tag{8}
+\end{equation}
+
+The candidate row-tail norm is at most \(\sum_j\|p_j\|_1\sqrt{C_p(2j+2)}\); the column-tail norm is at most \(\omega_3^{-1}\sum_j\|p_j\|_1\sqrt{C_p(2j)}\). The norm \(\|p_j\|_1\) is the complete Fourier coefficient sum. Combine each with its finite part by a Euclidean sum, take the larger, and add the true-orbit coefficient error using Proposition 1. This yields \(K<0.650419\). The true-orbit error also covers any components not present in the nominal geometric tail; even perturbation directions are not removed from the Hilbert space.
+
+\FloatBarrier
+\section{Endpoint bands and the precise crossing claim}
+If \(G_{\rm full}K\varepsilon<1\), the twisted inverse remains invertible throughout the endpoint band of width \(\varepsilon\) by a Neumann series. The calculation chooses exact dyadic widths with a stronger guard below \(1/2\). Table \ref{tab:1} reports the accepted endpoint widths and Neumann guards.
+\begin{table}[H]\centering\small
+\caption{Endpoint bands for the coupling parameter.}\label{tab:1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Endpoint} & \textbf{Exact band width} & \textbf{Neumann guard upper bound}\\\midrule
+Decoupled, \(\theta=0\) & \(2^{-16}\) & 0.375597\\
+Original, \(\theta=1\) & \(2^{-19}\) & 0.310970\\
+\bottomrule\end{tabular}\end{table}
+The corresponding full inverse bounds are approximately \(37844.99555046\) and \(250665.57435460\). These decimals are descriptive; the guards use the stored outward dyadic upper bounds, not truncated displayed decimals. Rational arithmetic independently checks their products with \(K\) and the dyadic widths.
+
+The unstable dimension is two throughout the first band and zero throughout the second. The family has a common generator domain, a norm-continuous bounded perturbation and positive-time compact monodromy. The unstable spectral count is locally constant where the unit circle is free of spectrum. Hence at least one unit-circle spectral contact lies strictly between the bands, with different unstable counts at the endpoints. The argument does not determine the location, isolation, uniqueness or transversality of the contact, and it leaves open a neutral interval and real crossings at \(\pm1\); the statement concerns the linear coupling family rather than a Neimark-Sacker bifurcation in a physical parameter.
+
+\FloatBarrier
+\section{Relationship to independently solved ROMs}
+Projecting the full-orbit linearization to modes \(1,2,3\) gives two unstable directions and a maximum Floquet growth rate in \([2.44889518,2.44889525]\times10^{-4}\). The independent nonlinear three-mode orbit instead has negative growth in \([-2.48130,-2.48129]\times10^{-5}\) at the same parameter. Thus a correct three-mode ROM label does not establish that the three-mode variational restriction on the full orbit is stable. Background-orbit correction and perturbation-space restriction are different operations.
+
+The full-space deletion control and this finite projection support a mechanism interpretation limited to the specified controls, rather than a unique additive causal decomposition, an optimal mode-selection rule, a universal necessary dimension or a certified engineering uncertainty region.
+
+\FloatBarrier
+\section{Reproducibility and arithmetic controls}
+The representative half-damping results were recomputed in an isolated directory with a fresh Python 3.12 environment. The representative reproduction package contains 51 verbatim copies of research source files and 10 frozen numerical inputs. During the scientific stages, reads of the original research directory and of the expected results are blocked; later stages use the prerequisite certificates generated in the same run. Finite-point certificates are recomputed at 128 and 160 bits, and the full orbit, auxiliary flows, spectral comparisons and baseline at 160 bits, with input and source-code hashes checked.
+
+The extended package contains 66 inputs and is recomputed in eight stages; the review scripts are also checked in an isolated directory. The tightened attraction estimate (main text, Section 3) is recomputed at 160 bits in an isolated copy with reads of the original research directory blocked. Its 52 comparison certificates pass exact rational acceptance, and the hashes of 103 inputs are unchanged. This recomputation reuses the flows from the preceding integration rather than integrating them again.
+
+The mode-3 deletion mechanism is recomputed in the same isolated setting. Seventy-four inputs remain unchanged. The finite projected flows and the full decoupled reference flow are freshly integrated at 160 bits, followed by a fresh endpoint-bound calculation. The base nonlinear periodic-orbit certificate and the stable original endpoint are taken from the completed representative reproduction. All of these are isolated reproductions of the same implementation, not an independent implementation; mathematical review of the premises and software portability are assessed separately.
+
+FLINT complex-ball polynomial multiplication is used without midpoint conversion or conjugacy enforcement. Only coefficients definitely equal to zero may be discarded. For a nondegenerate zero-containing ball, both equality to zero and definite inequality from zero may be false. The predicate \texttt{not(z == 0)}, rather than \texttt{z != 0}, is used for retention. Nonconjugate complex products and zero-containing balls are checked at multiple precisions.
+
+The coupling bound includes the head cross stiffness (\(D\) is not assumed diagonal), uses zero tail \(H_{b}\) rather than identifying it with \(H\), and retains uncertain zero-centered coefficients. None of these choices modifies the frozen periodic-orbit certificate.
+
+The reproduction package contains the base orbit and original spectrum, the finite same-orbit controls, the full deletion, the endpoint derivation and mixed-norm bound, the isolated recomputation and the interface and norm controls. Sections 9-11 give the generator, compactness and domain interfaces and a separate final-inequality checker.
+
+\FloatBarrier
+\section{Generator, compact monodromy and parameter continuity}
+Work in the complexified energy space of square-summable two-component modal states. The diagonal generator has blocks
+
+\begin{equation}
+\begin{gathered}A_{0,n}(x_n,v_n)=\omega_n(v_n,-x_n-2\zeta_n v_n).\end{gathered}\tag{9}
+\end{equation}
+
+Its domain consists of states whose components remain square summable after multiplication by \(\omega_{n}\). The finitely many head blocks do not affect domain equivalence. For \(n\ge9\), \(\omega_{n}=(n\pi)^2\) and \(\zeta_{n}=\zeta=0.001\). Each block dissipates Euclidean energy, so the direct-sum semigroup is strongly continuous and contractive. Norm continuity at zero is not asserted.
+
+For the tail, the positive matrix with diagonal entries one and off-diagonal entries \(\zeta\) satisfies the exact symmetrizer identity \(A_{0,n}^{*}G+GA_{0,n}=-2\zeta\omega_n G\). Hence its modal semigroup norm is at most \(\chi e^{-\zeta\omega_{n}t}\), where \(\chi=\sqrt{(1+\zeta)/(1-\zeta)}\). This uses the specified increasing tail damping, not a theorem for arbitrary damping models.
+
+Let \(\beta\) bound the bounded coefficient \(B(t)\) on the true orbit. Since \(B_{\theta}=((1+\theta)/2)B+((1-\theta)/2)UBU\) is a convex combination, the same \(\beta\) bounds the whole path. A valid, deliberately coarse estimate is
+
+\begin{equation}
+\begin{gathered}\beta=V V_w+\|S\|_\infty d+\|H_b\|\,\|W^{-1}H_b\|+\delta,\end{gathered}\tag{10}
+\end{equation}
+
+\noindent where \(V\) and \(V_{w}\) bound the full candidate vectors \(v\) and \(W^{-1}v\), \(d\) bounds \(DW^{-1}\), and \(\delta\) covers the true-orbit error. The finite head uses all entries of \(D\); the analytic tail uses the sums in Section 5. Both precisions give \(\beta<52.299122\) and \(\chi<1.001001\).
+
+Write \(U_{\theta}(t,s)\) for the mild evolution. Duhamel iteration yields its bound \(\exp(\beta(t-s))\). If \(\Pi_{N}\) retains the first \(N\) complete modal states and \(a_{N}=\zeta((N+1)\pi)^2\), the output-projection error satisfies, for \(\tau=t-s>0\),
+
+\begin{equation}
+\begin{gathered}\|(I-\Pi_N)U_\theta(t,s)\|\leq\chi\left[e^{-a_N\tau}+\frac{\beta e^{\beta\tau}}{a_N}\right].\end{gathered}\tag{11}
+\end{equation}
+
+To obtain (11), insert the exponentially small tail of the diagonal semigroup in Duhamel's integral. The exact integral contribution is \(\chi\beta[\exp(\beta\tau)-\exp(-a_{N}\tau)]/(a_{N}+\beta)\), which is no larger than the displayed term. The bound tends to zero as \(N\to\infty\), uniformly in \(\theta\). Thus \(U_{\theta}(t,s)\), including the monodromy \(M_{\theta}\), is a norm limit of finite-rank operators. This is an output-projection estimate, not an error estimate for a separately integrated Galerkin model.
+
+The two-parameter Duhamel identity also gives
+
+\begin{equation}
+\begin{gathered}\|M_\theta-M_\eta\|\leq T K e^{\beta T}|\theta-\eta|.\end{gathered}\tag{12}
+\end{equation}
+
+The exponent is \(\beta T\), since the two propagation times in the integral sum to \(T\). The resulting coarse Lipschitz bound is below \(3{,}553{,}497\). Such a large bound is adequate for continuity but unsuitable for efficient spectral localization. Likewise, (11) is used for compactness, not to replace the much sharper endpoint graph estimates.
+
+Compact monodromy has only isolated eigenvalues of finite algebraic multiplicity away from zero. Where the unit circle is free of spectrum, the difference of the outer-circle and unit-circle Riesz projections depends continuously on \(\theta\) and has locally constant finite rank. If no contact occurred between the two bands, their unstable counts would coincide. Therefore a nonzero eigenvalue lies on the unit circle for some \(\theta\in(2^{-16},1-2^{-19})\). Continuous spectrum alone cannot account for this contact. Isolation or a particular eigenvalue branch crossing the circle is not proved.
+
+For an eigenvector satisfying \(M_{\theta}x=e^{i\phi}x\), the function \(e^{-i\phi t/T}U_{\theta}(t,0)x\) is a periodic mild solution of the shifted equation. Conversely, a nonzero periodic mild solution produces the multiplier. This is the solution class used by the Green inverses. No unnecessary claim that every continuous forcing produces a classical \(C^1\) solution is made.
+
+\FloatBarrier
+\section{The graph shear preserves the generator domain}
+For \(n\ge25\) the actual graph has displacement and velocity rows
+
+\begin{equation}
+\begin{gathered}g_n=H_n\sum_{p=2}^{6}\frac{g_p(t)}{\omega_n^p},\qquad h_n=H_n\sum_{p=2}^{6}\frac{h_p(t)}{\omega_n^p}.\end{gathered}\tag{13}
+\end{equation}
+
+The energy-state graph row is \((\omega_{n}g_{n},h_{n})\). Its domain norm requires \(\omega_{n}^{2}g_{n}\) and \(\omega_{n}h_{n}\) to be square summable. The relevant tail sums are \(C_{p}(2p-4)\) and \(C_{p}(2p-2)\); both are finite for every \(p\ge2\), including the leading term. Differentiating the finite Fourier rows preserves their spatial decay. Thus the graph is continuously differentiable into the generator domain equipped with its graph norm.
+
+Table \ref{tab:2} reports the outward bounds from reconstructing the actual graphs at both precisions. These are regularity checks, not new monodromy integrations.
+\begin{table}[H]\centering\small
+\caption{Graph bounds in the energy and generator domains.}\label{tab:2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.1800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2050\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Graph} & \textbf{Energy norm} & \textbf{Weighted domain norm} & \textbf{Generator applied to graph} & \textbf{Time derivative energy norm}\\\midrule
+Original & 0.002933 & 4.299968 & 4.300068 & 0.010570\\
+Mode 3 decoupled & 0.002925 & 4.288630 & 4.288726 & 0.010566\\
+\bottomrule\end{tabular}\end{table}
+The shear \(T_{G}\) with identity diagonal and lower-left block \(G\), and its inverse with block \(-G\), preserve the common domain. Their commutator with the diagonal generator extends to a bounded operator, because the head is finite and \(A_{0,T}G\) is bounded. The transformed generator therefore differs from the diagonal one by a bounded continuous coefficient. The change of variables extends from domain initial data to all mild solutions by density, and periodicity yields the exact similarity \(M_{\mathrm{original}}=T_G(0)M_{\mathrm{transformed}}T_G(0)^{-1}\).
+
+The exact transformed head is \(F=A_{HH}+A_{HT}G\). If the graph residual is formed against a reference head \(A_{\mathrm{ref}}\), it is \(R=A_{TH}+A_{TT}G-G'-GA_{\mathrm{ref}}\). The transformed lower-left block is \(R-G(F-A_{\mathrm{ref}})\); its bound is \(\|R\|+g\|F-A_{\mathrm{ref}}\|\). This explains the \(gE\) term in the accepted residual budget. The true-orbit perturbation acquires the factor \((1+g)^2\) through the shear and inverse; it must not be omitted because the graph is numerically small.
+
+\FloatBarrier
+\section{A small, independent final-inequality check}
+The final comparison can be checked without an interval library. Supply the outward bounds \(g,E_0,R_F,R_I,\delta,B_0,\mathrm{rank},G_0\) and \(\Gamma\). Also supply the coupling bound \(K\), the dyadic band width and the reference-head unstable count. Define
+
+\begin{equation}
+\begin{gathered}u=(1+g)^2\delta,\quad e=E_0+u,\quad b=B_0+u,\quad q={\rm rank}+gB_0+u,\end{gathered}\tag{14}
+\end{equation}
+
+\begin{equation}
+\begin{gathered}r=\sqrt{R_F^2+R_I^2}+gE_0+u,\qquad G_T=\frac{G_0}{1-G_0q}.\end{gathered}\tag{15}
+\end{equation}
+
+The checker verifies \(G_0q<1\) and \(\Gamma(e+bG_Tr)<1\), reconstructs (5)--(6), then checks the band guard below \(1/2\). Scaling the four error blocks by \(\tau\in[0,1]\) gives the tail bound \(G_0/(1-\tau G_0q)\) and head perturbation \(\tau e+\tau^2bG_{\tau}r\). The final inequalities bound all \(\tau\), so the compact spectral homotopy transfers the reference head's unstable count. This proof homotopy is distinct from the coupling experiment parameter \(\theta\).
+
+The independent checker uses only integers, rational arithmetic and an upward-rounded rational square root. It starts from the stored upper bounds rather than the reported final guards. For the original and decoupled endpoints, the reconstructed head guards are below 0.029803 and 0.003993, respectively. It also rejects separate test inputs with an excessive tail perturbation, head error, or band width. This establishes independence only for the final algebraic layer: the supplied orbit, interval-flow, Green and reference-count enclosures remain trusted inputs requiring their own review.
+
+The minimal data and checker can be copied and run outside the research tree. For background on autonomous bounded perturbations and immediate compactness, see Klaus-Jochen Engel and Rainer Nagel, \emph{One-Parameter Semigroups for Linear Evolution Equations}, Graduate Texts in Mathematics, vol.~194, Springer-Verlag, New York, 2000, Theorem~III.1.16. The nonautonomous result needed here is proved directly by (11), rather than inferred from that autonomous theorem. These are applications and verification details of established methods.
+
+\FloatBarrier
+\section{Separating the two background coefficient changes}
+An additional two-factor control retains exactly the first three perturbation modes and uses the two certified backgrounds: the full orbit and the independent three-mode orbit. The rank-one term \(vv^{T}\) and scalar strain term \(SD\) are selected independently. The fixed self-correction \(H_{b}H_{b}^{T}\), frequencies, damping and forcing phase are unchanged. The four combinations were specified before calculation; no stability label was required for the cross combinations.
+
+Let \(i\) select the rank-one background and \(j\) the strain background, with zero meaning full and one meaning three-mode. For the resulting projected systems, \(A_{11}-A_{01}-A_{10}+A_{00}=0\) identically because the selected pieces enter additively. The four maximum Floquet growth rates, however, obey
+
+\begin{equation}
+\begin{gathered}\gamma_{11}-\gamma_{01}-\gamma_{10}+\gamma_{00}
+\in[3.4144975,3.4145172]\,10^{-6}.\end{gathered}\tag{16}
+\end{equation}
+
+The main manuscript reports the four outward intervals. Each cross combination has two unstable multipliers; the all-three-mode combination is stable. Neither coefficient replacement alone is sufficient to stabilize this particular projected system. The positive finite difference (16) quantifies nonadditivity of this spectral response, as a finite corner contrast rather than a mixed derivative or a unique causal allocation.
+
+For a background error of energy norm at most \(r\), set \(b\ge\|DW^{-1}\|\), \(d\ge\|W^{-1}DW^{-1}\|\), \(c\ge\|W^{-1}v\|\) and \(V\ge\|v\|\). The separate positive error bounds are
+
+\begin{equation}
+\begin{gathered}\delta_{\rm rank}\leq(bc+Vd)r+bd r^2,\qquad \delta_{\rm strain}\leq bc r+\frac{bd}{2}r^2.\end{gathered}\tag{17}
+\end{equation}
+
+For the full orbit, the total bound is the sum of these two positive expressions and therefore conservatively bounds either piece. This reasoning is essential: a bound on the norm of a sum with possible cancellation would not by itself bound each summand. For the three-mode orbit, both terms in (17) are recomputed from its actual coefficients and certified radius. A cross combination uses the sum of its two assigned background bounds. The midpoint coefficient error is added before Duhamel propagation to the monodromy enclosure.
+
+The original finite-orbit validation selected its radius as an outward-rounded binary floating-point number before checking the inequalities. Its stored float therefore preserves that same number. All four new six-dimensional flows use 128 substeps and Taylor degree 32 at both 128 and 160 bits. Liouville's identity is a consistency check; the final labels additionally require six separated disks and strict inside/outside-unit-circle tests, rechecked with exact integer arithmetic. The mixed difference is bounded by exact rational interval addition and subtraction.
+
+The full background retains its certified infinite spatial tail. Only the perturbation projection is finite. The two mixed coefficient fields are linear coefficient controls; they need not linearize any nonlinear periodic solution. The reproduction package contains the results, the prespecified control design, the full step records and the contrast checker.
+
+\FloatBarrier
+\section{Verification layers and finite-contrast interpretation}
+An isolated recomputation freshly integrates the four six-dimensional flows at 160 bits. For this half-damping control, seventy-two scientific input hashes are checked before and after. The full and reduced nonlinear orbit certificates are taken from their existing outputs. Python file-access audit hooks block the original research tree and the expected comparison file during calculation, with explicit rejection canaries. Known endpoint labels remain in consistency assertions, so the recomputation is not fully blinded, and the audit hooks are a file-access control rather than an operating-system sandbox.
+
+At the same half-damping condition, a numerical cross-check uses a different implementation: candidate displacements and analytic tail moments are evaluated pointwise, then the energy Hessian is formed without the original polynomial-product routines. DOP853 replaces the validated Taylor propagator. With relative tolerances \(10^{-10}\) and \(3\times10^{-13}\), absolute tolerances one hundredth of these and a maximal step \(T/128\), all eight runs recover the same labels and growth estimates inside the original intervals. The largest monodromy entry discrepancy is \(1.05\times10^{-11}\). This supports implementation consistency; candidate and modal-basis data are shared, so it is not an additional rigorous certificate.
+
+The diagnostic evaluator checks exact binary conjugacy of the real background coefficients, uses real sine/cosine evaluation, and limits the ROM H vector to its three coordinates. This use of real symmetry applies only to the real coefficient functions, not to complex eigenfunctions, adjoints or homological unknowns.
+
+The following is post-hoc algebra on the four prespecified corners. Let \(\Delta=\gamma_{00}-\gamma_{11}\). It is strictly positive. The rank-first and rank-second decreases are \(\gamma_{00}-\gamma_{10}\) and \(\gamma_{01}-\gamma_{11}\); the strain-first and strain-second decreases are \(\gamma_{00}-\gamma_{01}\) and \(\gamma_{10}-\gamma_{11}\). Exact rational interval subtraction proves that either rank decrease exceeds either strain decrease in this specified experiment. Division by the positive \(\Delta\) gives a mixed-contrast share in \([1.26602\%,1.26604\%]\). Since the mixed contrast is positive, the joint decrease in growth at the four corners is subadditive; ordered differences do not define a unique causal allocation.
+
+Finally, the proof homotopy in Section 11 scales the four error blocks by \(\tau\) for a fixed background and shear. It must not be identified with the experimental coupling parameter \(\theta\). As a simple logical control, take \(A_{\theta}=(1-2\theta)I+J\) with \(J\) a two-dimensional rotation generator. At period one, its two multiplier moduli are \(\exp(1-2\theta)\). Each endpoint may take itself as its zero-error reference, while the connecting \(\theta\) path still meets the unit circle at \(\theta=1/2\). Endpoint transfer certificates alone therefore cannot exclude spectrum between the certified endpoint bands.
+
+\FloatBarrier
+\section{Exact basis and the orbit's generator domain}
+The fixed head transformation in Section 1 is defined analytically, rather than by treating floating-point eigenvectors as an exact orthogonal matrix. In the first eight sine coordinates let \(d_n=(n\pi)^2\) and \(K=\mathrm{diag}(d_n^2)+hh^T\). The active indices of \(h\) are \(1,2,3,5,7\) at the specified geometry. The other three coordinate vectors are unchanged. The active eigenvalues are roots of
+
+\begin{equation}
+\begin{gathered}1+\sum_{i:h_i\ne0}\frac{h_i^2}{d_i^2-\lambda}=0.\end{gathered}\tag{18}
+\end{equation}
+
+The derivative is strictly positive between poles. Strict endpoint signs enclose five distinct roots, ordered with the three inactive eigenvalues. For a root \(\lambda\), set \(v_i=h_i/(\lambda-d_i^2)\). The secular equation implies \(h^Tv=1\) and \(Kv=\lambda v\). Differences of the secular identities prove orthogonality for distinct roots; normalizing and adjoining the inactive coordinate vectors gives the exact orthogonal matrix \(U\). The interval computation encloses these analytically defined quantities. Residual balls containing zero alone would not prove orthogonality.
+
+Consequently \(D=U^T\mathrm{diag}(d)U\) satisfies \(D^2=W^2-H_bH_b^T\). Extend \(U\) by the identity beyond the head. The identity then holds on finite-support vectors and extends to the corresponding closed quadratic forms. Thus the bending part of the stated energy is exactly \(\|Dq\|^2/2\). This transformation diagonalizes the head stiffness only, not the entire continuum stiffness. Two-precision reconstruction retains the original coefficient enclosures; slight non-nesting of the three inactive diagonal D entries results from generic interval matrix multiplication, with the exact entries still \(d_i\).
+
+For regularity, define a spectral domain scale, without making an unspecified fractional-power convention:
+
+\begin{equation}
+\begin{gathered}\|y\|_{X_s}^2=\sum_n\omega_n^{2s}\left(|\omega_n q_n|^2+|\dot q_n|^2\right).\end{gathered}\tag{19}
+\end{equation}
+
+Here \(X_0\) is the energy space, \(X_1\) is equivalent to \(D(A_0)\), and \(X_2\) is equivalent to \(D(A_0^2)\). Uniform boundedness of the normalized two-dimensional generator blocks and their inverses gives these equivalences. The original full-orbit certificate, before Fourier coefficient trimming, bounds every tail error by
+
+\begin{equation}
+\begin{gathered}\left[\left|\frac{\omega_n^2 e_{q,n}}{\bar h_n}\right|^2+
+\left|\frac{\omega_n e_{v,n}}{\bar h_n}\right|^2\right]^{1/2}\le r_T,\\[3pt]\bar h_n=\frac{16\sqrt{2}|a|}{n\pi}.\end{gathered}\tag{20}
+\end{equation}
+
+This bound includes even modes and is used in place of the weaker energy-error radius. For the tail candidate \(\widehat q_n=H_n\sum_{j=2}^{8}a_j(t)/\omega_n^j\), let \(C_k\) be the odd-tail sum of \(H_n^2/\omega_n^k\). Its position and velocity \(X_1\) tail norms are bounded by \(\sum_j\|a_j\|\sqrt{C_{2j-4}}\) and \(\sum_j\|a'_j\|\sqrt{C_{2j-2}}\). The error contributes at most \(r_T\sqrt{\sum_n\bar h_n^2}\). The finite head error contributes at most \(\max_{n\le24}\omega_n r_H\). Candidate and error bounds are added in each space before combining the orthogonal head and tail. Outward public bounds are \(\|p\|_{X_1}\le209.621172\) and \(\|A_0p\|_{X_0}\le209.830898\), uniformly in time.
+
+Coordinate continuity and uniform square-summable tails imply \(p\) is continuous in \(X_1\). Since \(A_0p\), the nonlinear term and forcing are continuous in \(X_0\), passing finite projections through the coordinate integral identity proves p is continuously differentiable in \(X_0\). This directly verifies the graph-domain condition.
+
+The same bounds imply p is continuous in every fixed \(X_s\) with \(s<5/4\): the tail squared norm is bounded by a multiple of \(\sum_n n^{4s-6}\). At phase zero a strict coefficient estimate gives \(|q_n(0)|\ge3.93H_n/\omega_n^2\) for every odd \(n\ge25\). Hence
+
+\begin{equation}
+\begin{gathered}\omega_n^{9/2}|q_n(0)|^2\ge\frac{512 a^2(3.93)^2}{\pi n}>\frac{14600}{n}
+\quad(n\ge25\text{ odd}).\end{gathered}\tag{21}
+\end{equation}
+
+The odd harmonic series diverges, so p(0) is not in \(X_{5/4}\), and in particular not in \(D(A_0^2)\). The upper and lower bounds are verified at 128 and 160 bits; a separate standard-library rational calculation proves the lower margin using \(3<\pi<22/7\). This restriction concerns the specified spectral domain and boundary compatibility, not ordinary Sobolev smoothness or twice differentiable time dependence, where cancellation with the nonlinear term may matter. The classical-solution statement of the main manuscript remains valid, and the calculation quantifies the domain in which it holds.
+
+\FloatBarrier
+\section{Local attraction for every starting time}
+The phase-zero gain 205 in the main manuscript can be supplemented by a uniform statement for the same forcing clock. For the same fixed full orbit and any real t0, the verified constants give
+
+\begin{equation}
+\begin{gathered}\|y(t_0)-p(t_0)\|_X\le2^{-32},\\[3pt]\|y(t)-p(t)\|_X\le256e^{-2^{-16}(t-t_0)}\|y(t_0)-p(t_0)\|_X
+\quad(t\ge t_0).\end{gathered}\tag{22}
+\end{equation}
+
+The work radius remains \(R=2^{-23}\). The starting time shifts the forcing clock and p together; the statement is not a parameter-band certificate. The argument below shows why the causal bound is uniform in the starting time, which periodic inverse bounds alone do not provide.
+
+Let \(\Phi\) be the frozen reference head flow and write \(\Phi_\alpha(t)=e^{\alpha t}\Phi(t)\), \(M_\alpha=\Phi_\alpha(T)\), \(\alpha=2^{-16}\). In the certified invertible complex basis \(V\), let \(D=V^{-1}M_\alpha V\). The residual row sums \(E_i\) about diagonal candidate eigenvalues \(\mu_i\) satisfy \(|\mu_i|+E_i<1\), so \(\|D^k\|_\infty\le1\) for every nonnegative integer \(k\). Writing \(t\) and \(s\) in their respective periods gives
+
+\begin{equation}
+\begin{gathered}U_\alpha(t,s)=\Phi_\alpha(\theta)V D^k V^{-1}\Phi_\alpha(\sigma)^{-1},
+\quad k\ge0,\quad 0\le\theta,\sigma<T.\end{gathered}\tag{23}
+\end{equation}
+
+Whole-cell logarithmic-norm interpolation supplies column bounds \(BC_i\) for \(\Phi_\alpha(\theta)V\) and row bounds \(RC_i\) for \(V^{-1}\Phi_\alpha(\sigma)^{-1}\). Thus \(C_A=(\max_\theta\sum_i BC_i)(\max_{\sigma,i}RC_i)\) bounds the weighted evolution for every \(t\ge s\), including wrapped phases. Recomputing these quantities from the frozen interval flows reproduces the exact dyadic \(C_A\) values at both precisions, displayed as \allowbreak 126.60550677075533\allowbreak . The phase-zero head constant \(C_H\) is displayed as \allowbreak 102.58141662985295\allowbreak . Decimal displays are not certificate inputs.
+
+The original causal constant \(\Gamma\) also bounds the integral from the entire past to each target phase. For a target \(\theta\) in \([0,T)\), the current-period contribution is bounded by prefix integrals of RC. Earlier times have the form \(u-(k+1)T\); their kernel contains \(D^kV^{-1}M_\alpha\Phi_\alpha(u)^{-1}\). Let \(\mathrm{total}_i\) bound the integral over u of the corresponding row norm, \(r_i=1/(1-|\mu_i|)\), and \(\eta=\max_i r_iE_i<1\). Positive geometric-series comparison bounds the summed past contribution in row i by \(w_i+\eta\max_jw_j/(1-\eta)\), where \(w_i=r_i\mathrm{total}_i\). Multiplying by the target column bounds and maximizing over whole cells gives \(\Gamma\), displayed as \allowbreak 291576.4934265519\allowbreak . Any finite-start integral is bounded by this all-past integral of nonnegative norm bounds. This remains valid for arbitrary nonperiodic inputs.
+
+Along a solution that has not left the work ball, the uniform four-block derivative estimates remain unchanged. Absorb the tail self-feedback by Gronwall, retaining its initial transient: \(\bar G=G_T/(1-G_Tq)\), \(G_T=C_T/(\nu-\alpha)\). All-starting-time head and tail gains are then bounded by
+
+\begin{equation}
+\begin{gathered}K_H=\frac{(1+g)(C_A+C_A b\bar G)}{1-\kappa},\qquad K_T=(1+g)C_T+\bar G r K_H,\\[3pt]\kappa=\Gamma(e+b\bar G r)<1.\end{gathered}\tag{24}
+\end{equation}
+
+The full energy gain is at most \((1+g)\sqrt{K_H^2+K_T^2}\). The stored outward bounds and exact rational comparison give a gain below \(247.302\) at both precisions. In implementation, the outward-rounded head initial term \(H_0\) is increased by \(S(C_A-C_H)\), where \(S\ge1+g\), which preserves outward rounding. The public gain \(256\) was prespecified. Since \(256\times2^{-32}=R/2\), the finite-time estimate excludes first exit from the work ball and gives all forward times. The phase-zero bound \(205\) remains stronger at that phase. The small absolute radius is a local mathematical radius rather than an engineering tolerance.
+
+\FloatBarrier
+\section{Incremental decay and the scope of uniqueness}
+Single-orbit attraction alone would not prove incremental decay. Here the Jacobian error bound is uniform on the convex work ball. If two solutions \(y_1,y_2\) remain within distance \(R\) of \(p\) on \([s,t]\), their connecting segment \(z_\theta=(1-\theta)y_2+\theta y_1\) also remains there. Their difference satisfies the reference linear equation with bounded perturbation
+
+\begin{equation}
+\begin{gathered}B_{12}(u)=\int_0^1[DN(z_\theta(u))-DN(\widehat p(u))]d\theta,\qquad \|B_{12}(u)\|\le\delta(r_0+R).\end{gathered}\tag{25}
+\end{equation}
+
+The radius argument is \(r_0+R\), not \(r_0+2R\): the derivative is sampled along the segment, rather than at the difference vector. The same shear and four-block estimates therefore give the gain 256 and rate \(2^{-16}\) for \(\|y_1(t)-y_2(t)\|\) relative to \(\|y_1(s)-y_2(s)\|\). This finite-time statement needs both paths to remain in the work tube, without restricting their initial separation to \(2^{-32}\). If each starts within \(2^{-32}\) of p, (22) ensures that both stay in the smaller R/2 tube thereafter.
+
+Now suppose y is defined for every real time and always lies in the radius R tube about p. For fixed t, apply the incremental estimate from any s<t to obtain \(\|y(t)-p(t)\|\le256e^{-2^{-16}(t-s)}R\). Sending s to minus infinity proves y(t)=p(t). Thus p is the unique complete trajectory confined to this moving tube, including the exclusion of distinct T-periodic or integer-multiple-period responses that remain inside it. No backward evolution for arbitrary initial data is assumed. The statement is confined to this tube; remote responses, trajectories leaving it, global attractor uniqueness, one-period invariance of the small initial ball and one-period contraction with gain below one are outside its scope.
+
+The reproduction package contains the full derivations, exact bounds and verification records behind Sections 14-16. Their content is quantitative domain control and the extension of an existing local estimate; the interval reference flows and the original orbit certificate are reused.
+
+\FloatBarrier
+\section{Prespecified transfer of the two-factor mechanism}
+The four controls in Section 12 are evaluated at a second certified condition. The forcing frequency is reduced by \(0.2\%\) from the reference value to \(19.687475361516295\); higher-mode damping is \(0.002\), and the forcing is the exact dyadic \(6983438291094757\times2^{-55}\). The full periodic background comes from the frequency-transfer certificate and the independently solved three-mode background from the corresponding screening case. The fixed physical basis, forcing phase and retained perturbation coordinates \(1,2,3\) are the same in all four controls. This is a six-dimensional variational comparison rather than a full-space stability certificate for each mixed control.
+
+The four cases, input identities, arithmetic precisions and integration settings were prespecified. Agreement with the reference signs, a positive mixed contrast and joint necessity were not acceptance conditions. The check is conditional on an existing response-transfer case and is not a statistical validation sample. The full-system and independent three-mode stability results are taken from their existing certificates.
+
+The quantitative comparison is given in Table \ref{tab:3}.
+\begin{table}[H]\centering\small
+\caption{Coefficient controls at the reduced-frequency condition.}\label{tab:3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Rank-one / strain source} & \textbf{Growth rate, units of \(10^{-4}\)} & \textbf{Unstable directions}\\\midrule
+Full / full & [1.801030397, 1.801030415] & 2\\
+Full / ROM & [0.967415358, 0.967415376] & 2\\
+ROM / full & [0.639084966, 0.639084984] & 2\\
+ROM / ROM & [-0.150889792, -0.150889790] & 0\\
+\bottomrule\end{tabular}\end{table}
+All bounds in the table are rounded outward. Two interval calculations, at 128 and 160 bits with 128 time steps and Taylor order 32, enclose six disjoint spectral disks for every control. Replacing either coefficient contribution alone leaves two unstable directions, while replacing both gives a stable variational system. Thus the discrete joint-necessity pattern holds at both selected conditions. This assertion concerns the four defined corners only, not other stabilizing interventions, a continuous parameter band or the role of every omitted mode.
+
+The corresponding comparison is shown in Fig. \ref{fig:s1}.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{assets/fig6.pdf}
+\caption{Certified growth rates at two conditions. Each point is the midpoint of its interval; interval bars are present but narrower than the marker. The horizontal line is zero growth. These are fixed-basis controls on the same retained perturbation coordinates, not comparisons of separate nonlinear orbits for every mixed corner. The conditions differ in forcing amplitude, frequency and higher-mode damping; the comparison does not isolate a frequency effect.}\label{fig:s1}
+\end{figure}
+Define the corner contrast as the growth at ROM/ROM minus that at Full/ROM minus that at ROM/Full plus that at Full/Full. At the transfer condition it belongs to \([4.3640246,4.3640301]\times10^{-6}\) and is positive. Relative to the total growth reduction from Full/Full to ROM/ROM, its fraction belongs to \([2.2357597\%,2.2357626\%]\), compared with \([1.26602\%,1.26604\%]\) at the half-damping condition, so the fraction depends on the condition. A positive contrast means that the joint growth reduction is less than the sum of the two separate reductions from Full/Full, so the joint threshold crossing is subadditive.
+
+At this reduced-frequency condition, a separate time-domain implementation reconstructs the Hessian pointwise from the same candidate coefficients, without the original Fourier-product or interval Taylor-flow code, and integrates all four systems with DOP853 at two tolerances. All eight diagnostic growth rates lie in the corresponding certified intervals; the largest monodromy-entry discrepancy is below \(1.040\times10^{-11}\). This is a numerical implementation cross-check with shared inputs and known labels, rather than a second interval proof; the two interval precisions use the same implementation.
+
+The reproduction package contains the prespecified protocol, both arithmetic runs, the raw flow enclosures, the exact corner algebra and acceptance, the exported candidates and separate numerical assembly, and the exact figure data. These results support a narrowly stated mechanism contribution at the two specified conditions.
+
+\FloatBarrier
+\section{Local growth derivatives with certified background errors}
+The corner controls also define a local sensitivity experiment. Let \(a\) replace the rank-one coefficient and \(b\) replace the strain-dependent coefficient, both from the full periodic background toward the independently validated ROM background. Keep the period, physical parameters, basis and perturbation coordinates fixed. The coefficient is affine:
+\[
+A(t,a,b)=A_{00}(t)+aR(t)+bS(t),\qquad R=A_{10}-A_{00},\quad S=A_{01}-A_{00}.
+\]
+These are coefficient weights, not load or frequency variations, and mixed operators need not linearize nonlinear periodic solutions.
+
+The full/full corner has exactly one unstable nonreal conjugate pair and six separated simple spectral disks. Its positive-imaginary member therefore gives the locally differentiable maximum modulus for real coefficient weights: conjugacy makes the moduli of the two members equal, while the remaining multipliers are strictly inside the unit circle. The two true backgrounds remain fixed when differentiating. The fundamental matrix and its first derivatives satisfy
+
+\begin{equation}
+\begin{gathered}\Phi'=A_{00}\Phi,\quad X_j'=A_{00}X_j+A_j\Phi,\qquad X_j(0)=0,\quad j\in\{r,s\}.\end{gathered}\tag{26}
+\end{equation}
+
+An 18-dimensional lower-triangular augmented system integrates these three matrix equations together. If the base logarithmic norm is bounded by \(\mu_0\) and the two difference-coefficient norms by r and s, the augmented logarithmic norm is at most \(\mu_0+\sqrt{r^2+s^2}/2\). Its coefficient error is bounded by \(e_{00}+\sqrt{e_r^2+e_s^2}\), with \(e_r\) and \(e_s\) including the errors of both backgrounds and coefficient rounding. No cancellation between uncertain backgrounds is assumed. The constant oscillator blocks are identical by their shared model definition.
+
+For the true monodromy \(M\), choose a fixed complex shift \(c\) equal to the certified spectral-disk center and put \(p(z)=\det(zI-(M-cI))\). Differentiated Faddeev-LeVerrier recursion gives \(p\) and its coefficient-weight derivatives. The certified disk encloses the unique multiplier \(\mu\); exclusion of zero from \(p_z\) gives
+
+\begin{equation}
+\begin{gathered}\partial_j\gamma(0,0)=\frac{1}{T}\operatorname{Re}\left(-\frac{p_j(\mu-c)}{\mu p_z(\mu-c)}\right),\\[3pt]\gamma=\frac{\log\rho(M)}{T}.\end{gathered}\tag{27}
+\end{equation}
+
+All characteristic quantities are computed in independent complex balls. Only the real time-dependent coefficient functions use real Fourier conjugacy. Separate 128- and 160-bit augmented flows, with 128 steps and Taylor order 32, include the validated background errors. A standard-library rational rectangular-interval implementation re-evaluates the final characteristic algebra using the exported flow enclosures and an independently constructed Machin-series bound for \(\pi\). The flow inputs are shared.
+
+The quantitative comparison is given in Table \ref{tab:4}.
+\begin{table}[H]\centering\small
+\caption{Certified directional growth-rate derivatives.}\label{tab:4}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Rank-one derivative, units of \(10^{-4}\)} & \textbf{Strain derivative, units of \(10^{-4}\)}\\\midrule
+Half higher-mode damping & [-1.68643, -1.45758] & [-1.30059, -1.07174]\\
+Frequency reduced by 0.2\% & [-1.20707, -1.17505] & [-0.86403, -0.83202]\\
+\bottomrule\end{tabular}\end{table}
+The outward-rounded bounds cover both final-algebra implementations. Both directions strictly lower growth locally, and the rank-one derivative is strictly more negative at each condition. These are local derivatives at the full/full corner, not monotonicity over the whole coefficient square or a finite-step error bound. Arithmetic precision alone does not materially narrow these enclosures, whose widths include input uncertainty and interval dependence.
+
+\FloatBarrier
+\section{Correct stability sign with an overstated margin}
+At the frequency-reduced condition, use the exact local gradient to define the unit-step linear estimate L. Let E measure the excess predicted stable margin:
+
+\begin{equation}
+\begin{gathered}L=\gamma(0,0)+\partial_a\gamma(0,0)+\partial_b\gamma(0,0),\qquad E=\gamma(1,1)-L.\end{gathered}\tag{28}
+\end{equation}
+
+Combining Section 18 with the already certified corner values by exact rational arithmetic gives \(L\in[-2.700630,-2.060505]\times10^{-5}\), while \(\gamma(1,1)\in[-1.508897917,-1.508897905]\times10^{-5}\). Both are strictly negative. However, \(E\in[5.516073,11.917313]\times10^{-6}\) and \(E/(-\gamma(1,1))\in[0.36556,0.78981]\). Thus even an estimate formed from the true local derivatives overstates the stable growth-margin magnitude by at least \(36.55\%\), despite predicting the correct stability sign.
+
+This is a post-hoc endpoint error comparison for the specified affine control family. It requires no assumption on the dominant spectral branch along the path and supplies no uniform second-order remainder bound along it. The recursive intervals of Section 18 do not determine the sign of E at half damping; Section 20 certifies it using tighter cofactor enclosures of the same local derivatives.
+
+For interpretation, a separate complex-adjoint diagnostic resolves the nominal local derivatives over forcing phase and checks them against integrated variational sensitivities and central differences. The signed contributions substantially cancel over a period; the phase curves are nominal rather than interval enclosures, and their decomposition depends on the defined coefficient weights and fixed forcing clock.
+
+The corresponding comparison is shown in Fig. \ref{fig:s2}.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{assets/phase_sensitivity.pdf}
+\caption{Nominal diagnostics at the two conditions. Left: cumulative integrals of the complex-adjoint sensitivity kernels. Right: first-order nominal corner predictions against certified-corner midpoints; interval bars are narrower than markers. The curves are diagnostic, whereas the local derivative table and the frequency-case 36.55\% margin-error lower bound follow from separate interval and exact-arithmetic checks. The two conditions differ in multiple physical parameters.}\label{fig:s2}
+\end{figure}
+The reproduction package contains both tolerances, 2049 phase samples and three central-difference step sizes, the four augmented interval flows, all complex characteristic coefficients, the rational final-algebra check and the exact endpoint comparison. The derivative formulas are established ones. The result refines the distinction among response accuracy, stability sign and stability-margin accuracy within the existing model.
+
+\FloatBarrier
+\section{Cofactor enclosures and two certified margin errors}
+The following refinement uses exactly the same four augmented-flow enclosures and isolated spectral disks as Section 18. It changes only the final algebra. Put \(Q=\mu I-M\) and let \(C_{ij}\) denote its cofactor obtained by deleting row i and column j. Multilinearity of the determinant and implicit differentiation give
+
+\begin{equation}
+\begin{gathered}\partial_j\gamma=\frac{1}{T}\operatorname{Re}\left(\frac{\sum_{k,l}C_{kl}(M_j)_{kl}}{\mu\sum_k C_{kk}}\right).\end{gathered}\tag{29}
+\end{equation}
+
+Here \(p_\mu=\sum_k C_{kk}\), while the coefficient derivative of p is minus the numerator sum. The cofactor indices in the contraction are not transposed. Each fifth-order minor is evaluated by its 120 signed permutations in exact rational rectangular complex intervals. The spectral disk is enclosed by a rectangle, and the denominator is verified to exclude zero. No real-conjugacy constraint is imposed on complex characteristic quantities. The period uses the same rational Machin-series enclosure of \(\pi\).
+
+All four derivative pairs lie strictly inside the recursive bounds of Section 18. Their widths are about \(4.46\times10^{-7}\) to \(7.59\times10^{-7}\) times the recursive rational widths on these inputs. A real block-triangular example recovers a known nonreal eigenvalue derivative exactly. A separate exact seven-node interpolation of a degree-six determinant polynomial for dense complex matrices agrees with the cofactor contractions, checking the sign and index conventions. The interval primitives and flow inputs are shared with Section 18.
+
+Using these tighter derivatives in equation (28), with the original certified corner growth rates unchanged, gives the comparisons in Table \ref{tab:5}.
+\begin{table}[H]\centering\small
+\caption{Linear estimates and endpoint margin excesses.}\label{tab:5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{L, units of \(10^{-5}\)} & \textbf{E, units of \(10^{-6}\)} & \textbf{Relative excess margin}\\\midrule
+Half higher-mode damping & [-3.092754,\allowbreak -3.092750] & [6.114528,\allowbreak 6.114558] & [24.64246\%,\allowbreak 24.64259\%]\\
+Frequency reduced by 0.2\% & [-2.380568,\allowbreak -2.380566] & [8.716687,\allowbreak 8.716694] & [57.76857\%,\allowbreak 57.76862\%]\\
+\bottomrule\end{tabular}\end{table}
+The two estimates retain the correct stable sign, while overstating the actual stable margins by at least 24.64\% and 57.76\%. All displayed decimal bounds are checked outward using exact rational arithmetic, separately for the 128- and 160-bit source flows. The frequency-case bound of 36.55\% from Section 19 is consistent with this value; the model and endpoints are the same.
+
+These are endpoint comparisons in the specified six-dimensional affine coefficient family, not a uniform path remainder, a full-space spectral derivative or a physical-parameter tolerance. The reproduction package contains the cofactor derivation, exact algebra tests, final comparisons and decimal-bound verification, and a portable recomputation of the recursive bounds of Section 18.
+
+\FloatBarrier
+\section{Certified second directional curvature}
+Set \(a=b=\sigma\) while keeping the two true backgrounds and period fixed, and put \(D=R+S\). Let \(X\) denote the first derivative of the fundamental matrix with respect to \(\sigma\) at zero. The second derivative \(Y\) satisfies
+
+\begin{equation}
+\begin{gathered}Y'=A_{00}Y+2DX,\qquad Y(0)=0,\qquad X=X_r+X_s.\end{gathered}\tag{30}
+\end{equation}
+
+The prime in (30) denotes integration time. An 18-dimensional triangular system integrates the fundamental matrix \(\Phi\), \(X\) and \(Y\), with subdiagonal blocks \(D\) and \(2D\). If the base logarithmic norm is bounded by \(\mu_0\) and the norm of \(D\) by \(d\), the augmented logarithmic norm is at most \(\mu_0+\sqrt{5}d/2\). This follows from the symmetric block comparison matrix with edge weights \(d/2\) and \(d\). Its coefficient error is at most \(e_{00}+2e_D\), where \(e_D\) covers \(e_{10}+e_{01}+2e_{00}\) and any additional coefficient rounding. The same exponential perturbation estimate as in Section 18 gives true enclosures of \(M\), its first directional derivative and its second directional derivative. Both conditions are integrated separately at 128 and 160 bits, with 128 steps and Taylor order 32.
+
+For the isolated multiplier, let \(Q=\mu I-M\), \(H=\mu'I-M'\), and \(J=-M''/2\), where primes now denote \(\sigma\) derivatives. Let \(b_2=[s^2]\det(Q+sH+s^2J)\) be the quadratic coefficient in the formal scalar s. The cofactor contraction used in (29) gives \(\mu'=(\sum_{k,l}C_{kl}M'_{kl})/(\sum_k C_{kk})\). Implicit differentiation then gives
+
+\begin{equation}
+\begin{gathered}\mu''=-\frac{2b_2}{\sum_k C_{kk}}.\end{gathered}\tag{31}
+\end{equation}
+
+The growth-rate curvature is
+
+\begin{equation}
+\begin{gathered}g''(0)=\frac{1}{T}\operatorname{Re}\left(\frac{\mu''}{\mu}-\left(\frac{\mu'}{\mu}\right)^2\right).\end{gathered}\tag{32}
+\end{equation}
+
+The coefficient \(b_2\) is evaluated both by truncated polynomial products over determinant permutations and by column multilinearity: one second-order column or two first-order columns. A dense complex exact-arithmetic test checks their equality; a real block-triangular example recovers a known nonreal second eigenvalue derivative. Both methods are also run on every true-flow enclosure, retaining a hull of the resulting intervals. The interval primitives and flow inputs are shared, so this is an internal algebra cross-check.
+
+The second derivatives are positive:
+\[
+\begin{gathered}
+[8.7492579,8.7494063]\times10^{-6}\quad\text{at half damping},\\[2pt]
+[1.6280263,1.6280293]\times10^{-5}\quad\text{at reduced frequency}.
+\end{gathered}
+\]
+Define \(L_2=L_1+g''(0)/2\), using the exact local first derivative. All linear, quadratic and actual endpoint rates are strictly negative. Table \ref{tab:6} gives the certified comparisons.
+\begin{table}[H]\centering\small
+\caption{Linear and quadratic endpoint margin errors.}\label{tab:6}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2900\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2360\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Linear margin excess} & \textbf{Quadratic margin excess} & \textbf{Endpoint error reduction}\\\midrule
+Half higher-mode damping & [24.64\%,\allowbreak 24.65\%] & [7.01\%,\allowbreak 7.02\%] & [71.54\%,\allowbreak 71.55\%]\\
+Frequency reduced by 0.2\% & [57.76\%,\allowbreak 57.77\%] & [3.82\%,\allowbreak 3.83\%] & [93.38\%,\allowbreak 93.39\%]\\
+\bottomrule\end{tabular}\end{table}
+Margin excess is divided by the actual stable-margin magnitude; error reduction compares the absolute endpoint errors of the two local estimates. Exact rational checks verify all public decimal bounds. The linear-margin column uses the tighter separate-direction enclosures from Section 20, while error reduction uses the joint first/second directional flow; both enclose the same exact Taylor quantities. The quadratic error remains strictly nonzero and has the same overstatement sign.
+
+The corresponding comparison is shown in Fig. \ref{fig:s3}.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{assets/fig7.pdf}
+\caption{Certified endpoint comparisons. Local quadratic curvature accounts for most of the linear error in these two controls, but does not eliminate the remaining margin bias. The coefficients vary at fixed physical parameters and period. The intervals are not confidence intervals or engineering tolerances.}\label{fig:s3}
+\end{figure}
+The reproduction package contains the two second-order flows per condition, the complex determinant algebra, exact tests, endpoint comparisons and the combined public bounds. Reading the generated exact-rational files requires \path{PYTHONINTMAXSTRDIGITS=0}. The endpoint comparisons alone do not supply a uniform second-order growth-rate Taylor remainder along the full path, a physical-parameter derivative, a full-space spectral curvature or a general ranking of linear and quadratic approximations.
+
+\FloatBarrier
+\section{Uniform spectral control along the affine coefficient paths}
+Keep the two validated backgrounds, period and six perturbation coordinates fixed, and set \(A_\sigma(t)=A_{00}(t)+\sigma D(t)\), where \(D=R+S\) and \(\sigma\) is real. Here \(A_{00}\) is the Full/Full background coefficient, while \(A_0\) remains reserved for the unbounded generator. Suppose the logarithmic norm of the true \(A_{00}\) is bounded by \(\ell\) and the norm of the true \(D\) by \(d\). The bounds include the background and coefficient errors. Write \(M_j=\partial_\sigma^j M(0)\).
+
+The time-ordered parameter series has its \(j\)th coefficient bounded by \(e^{\ell T}(dT)^j/j!\). Each product of base propagators contributes at most \(e^{\ell T}\), and the ordered integration simplex has volume \(T^j/j!\). Consequently, uniformly for \(0\le\sigma\le1\),
+
+\begin{equation}
+\begin{gathered}\|M(\sigma)-M_0-\sigma M_1-\sigma^2 M_2/2\|_2
+ \le e^{\ell T}(dT)^3e^{dT}/6.\end{gathered}\tag{33}
+\end{equation}
+
+Differentiating the same absolutely convergent series gives
+
+\begin{equation}
+\begin{gathered}\|\partial_\sigma M(\sigma)-M_1-\sigma M_2\|_2
+ \le e^{\ell T}(dT)^3e^{dT}/2.\end{gathered}\tag{34}
+\end{equation}
+
+The bounds in (33) are below \(5.897623\times10^{-10}\) and \(4.836897\times10^{-10}\) for half damping and reduced frequency. These are matrix remainders, not growth-rate Taylor remainders.
+
+For each closed parameter cell, interval evaluation of the polynomial in (33) is transformed by an approximate eigenvector matrix \(V\), whose inverse is enclosed. Gershgorin disks include both the interval polynomial variation and the transformed remainder. The latter has row-norm bound \(\sqrt{6}\) times the product of the two operator norms of \(V\) and its inverse, times the remainder. Sixty-four cells cover the whole path without gaps. All six disks are pairwise disjoint; the two dominant disks remain nonreal, with modulus lower bounds larger than the modulus upper bounds of the other four disks. Those four disks lie strictly inside the unit circle.
+
+At shared endpoints, the dominant pair is unique, so neighboring cells continue the same pair without relying on numerical eigenvalue ordering. Reality gives conjugacy. The growth rate is therefore locally real analytic all along the path. This extends the local isolation: a separate exact-rational check establishes an explicit neighborhood of half-width \(1/8192\) around zero.
+
+In every cell, (34) supplies the true monodromy derivative. The cofactor contraction in (29), now evaluated throughout the cell, gives a strictly negative growth-rate derivative. The check is repeated with 128 cells and 256-bit arithmetic, and with both 128- and 160-bit source flows. A second expression uses a nonzero row \(u\) and column \(v\) of the adjugate of the singular matrix \(\lambda I-M\):
+
+\begin{equation}
+\begin{gathered}\partial_\sigma\lambda=\frac{u(\partial_\sigma M)v}{uv}.\end{gathered}\tag{35}
+\end{equation}
+
+These are algebraic left and right vectors; no unwarranted Hermitian conjugacy is imposed. Both complex denominators exclude zero, the two expressions overlap, and both certify negativity. The uniform outward derivative intervals are \([-0.000315,-0.000221]\) and \([-0.000220,-0.000171]\), respectively.
+
+Because \(g(0)>0\) and \(g(1)<0\), the intermediate value theorem and strict monotonicity imply exactly one transverse unit-circle crossing of the nonreal pair. Direct validated integrations of the affine coefficients locate it in \([0.905518,0.905580]\) at half damping and \([0.919171,0.919233]\) at reduced frequency. The exact dyadic brackets each have width \(1/16384\); these reported decimal endpoints are rounded outward. Nominal DOP853 roots select trial intervals only. Eight interval integrations, covering the two conditions, endpoints and input precisions, verify the signs.
+
+The reproduction package contains the disk-geometry and similarity-transform checks, the explicit local isolation, the full-path matrix remainder, the monotonicity check and the direct-flow root brackets. The root brackets require direct flows, since the coarse uniform remainder alone does not reach the target width; the candidate construction uses the union of the two Fourier supports.
+
+This parameter path is a coefficient experiment rather than a nonlinear periodic-orbit continuation, and its intermediate matrices need not be physical variational matrices. The crossing is therefore a statement about the coefficient path, separate from a Neimark-Sacker bifurcation and from the infinite-dimensional \(\theta\)-coupling experiment.
+
+\FloatBarrier
+\section{Convexity of the prescribed coefficient paths}
+For the same two fixed six-dimensional paths, the growth rate is strictly convex on the entire interval \(0\le\sigma\le1\). Table \ref{tab:7} reports the outward bounds on \(g''\).
+\begin{table}[H]\centering\small
+\caption{Uniform positive curvature bounds along both coefficient paths.}\label{tab:7}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Condition} & \textbf{Uniform lower bound for \(g''\)} & \textbf{Uniform upper bound for \(g''\)}\\\midrule
+Half higher-mode damping & 0.0000082 & 0.0000200\\
+Frequency reduced by 0.2\% & 0.0000160 & 0.0000196\\
+\bottomrule\end{tabular}\end{table}
+The time-ordered parameter series used in Section 22 additionally gives
+
+\begin{equation}
+\begin{gathered}\|\partial_\sigma^2 M(\sigma)-M_2\|_2
+\le e^{\ell T}(dT)^3e^{dT}.\end{gathered}\tag{36}
+\end{equation}
+
+Together with (33) and (34), this encloses the true \(M\), its first derivative and its second derivative on each parameter cell. A direct extension of the cofactor second-derivative expression gives intervals containing zero on every cell of a 128-cell partition, which is inconclusive about the sign.
+
+A normalized eigenvector formula reduces this interval overestimation. Fix the candidate eigenvector basis \(V\) within one parameter cell and put \(B=V^{-1}MV\), \(E=V^{-1}(\partial_\sigma M)V\) and \(F=V^{-1}(\partial_\sigma^2 M)V\). Let \(i\) index the isolated multiplier \(\lambda\) and \(J\) denote the other five coordinates. The interval matrix \(B_{JJ}-\lambda I\) is invertible; write its inverse as \(G\). Normalize the right and algebraic left eigenvectors by
+
+\begin{equation}
+\begin{gathered}w_i=z_i=1,\qquad w_J=-GB_{Ji},\qquad z_J=-B_{iJ}G.\end{gathered}\tag{37}
+\end{equation}
+
+This normalization is valid because an eigenvector with zero \(i\)th component would vanish identically by invertibility of the complementary block. Simplicity and the explicit interval guard exclude zero from \(zw\). The first derivative is \(\lambda'=zEw/(zw)\). Differentiation at fixed \(V\) gives
+
+\begin{equation}
+\begin{gathered}w'_i=0,\qquad w'_J=-G[(E_{JJ}-\lambda'I)w_J+E_{Ji}].\end{gathered}\tag{38}
+\end{equation}
+
+Differentiating the eigenvalue equation twice and multiplying by the left vector yields
+
+\begin{equation}
+\begin{gathered}\lambda''=
+\frac{zFw+2zEw'-2\lambda'zw'}{zw}.\end{gathered}\tag{39}
+\end{equation}
+
+No Hermitian conjugacy is imposed on these algebraic vectors. Applying (32) to (39) gives the tabled bounds. Both 128- and 256-cell partitions pass, using each of the 128- and 160-bit source flows. The intervals overlap the wider cofactor intervals. An additional known nonreal-eigenvalue example with a parameter-dependent similarity transformation recovers the exact first and second derivatives; deliberately omitting the normalization term in (39) is rejected.
+
+Convexity implies a positive linear endpoint remainder. Integrating the tabled bounds gives conservative enclosures \([4.1,10.0]\times10^{-6}\) and \([8.0,9.8]\times10^{-6}\) for \(g(1)-g(0)-g'(0)\), respectively. The certified endpoint comparisons of Section 21 are tighter. Convexity alone leaves the sign of the quadratic remainder open.
+
+The curvature calculation is verified by the partition, source-precision and known-derivative checks described above; unlike Section 22, it has not been recomputed in an isolated portable package. All claims are confined to the prescribed coefficient controls.
+
+\section{Derivation details for the local attraction ball and the growth margin}
+\label{sec:supp-derivation}
+Let \(p(t)\) be the true periodic orbit, \(\hat p(t)\) the frozen spectral candidate and \(w=y-p\) the perturbation. Relative to the candidate linearization, the perturbation equation is \(w'=A_0w+DN(\hat p)w+\mathcal R(t,w)\), where the remainder is exactly
+\begin{equation}
+\begin{gathered}\mathcal R(t,w)=\int_0^1[DN(p+sw)-DN(\hat p)]w\,ds.\end{gathered}\tag{40}
+\end{equation}
+This is the fundamental-theorem-of-calculus decomposition of \(N(p+w)-N(p)\), and is exactly the remainder \(\mathcal R(t,w)\) in main-text Eq.~(15). Since \(\|p+sw-\hat p\|\le r_0+R_0\) throughout the working ball,
+\[
+\|\mathcal R(t,w)\|\le\delta(r_0+R_0)\|w\|.
+\]
+Thus the derivative-variation bound must use \(r_0+R_0\), not only the perturbation radius \(R_0\). Here \(r_0\) includes the certified orbit error and any tail-coefficient truncation used in the spectral candidate. At the half-damping point this bound is approximately \(7.754\times10^{-16}\).
+
+Absorb the bounded tail self-feedback into its evolution. On every finite interval before exit from the working ball, Duhamel's formula and Gronwall's inequality give the rate \(\beta-C_Tq_T\). If \(\beta-C_Tq_T>\alpha\), equivalently \(G_Tq_T<1\), the resulting causal tail gain is
+\begin{equation}
+\begin{gathered}\bar G_T=\frac{C_T}{\beta-\alpha-C_Tq_T}=\frac{G_T}{1-G_Tq_T},\qquad G_T=\frac{C_T}{\beta-\alpha}.\end{gathered}\tag{41}
+\end{equation}
+To see the weighted convolution bound, put \(\Delta=t-s\ge0\). Gronwall absorption of the tail self-feedback gives
+\[
+\int_0^\Delta C_Te^{-(\beta-C_Tq_T)\tau}e^{-\alpha(\Delta-\tau)}\,d\tau
+=\frac{C_T\bigl(e^{-\alpha\Delta}-e^{-(\beta-C_Tq_T)\Delta}\bigr)}{\beta-\alpha-C_Tq_T}
+\le\bar G_Te^{-\alpha\Delta}.
+\]
+The factor \(C_T\) multiplying the feedback cannot be dropped. A supplied two-dimensional nonnormal counterexample shows that doing so predicts an invalid faster rate. The estimate does not assume that the feedback commutes with the tail generator or is independent of the actual perturbation path.
+
+Let \(g\) bound the periodic graph and use \(1+g\) for the shear and inverse-shear norms. As in main-text Eqs.~(17)--(18), \(C_H\) is the zero-phase homogeneous head gain, \(C_*\) is the all-starting-phase homogeneous head gain and \(\Gamma_c\) is the weighted causal head gain. Preserving the free tail decay in its forcing of the head, and separately estimating the head-initialized and tail-initialized contributions, gives
+\[
+K_H\le(1+g)(C_H+C_*b\bar G_T)+\Gamma_c(e+b\bar G_Tc)K_H.
+\]
+Solving this positive scalar comparison and then estimating the tail and full energy norms yields
+\begin{equation}
+\begin{gathered}\kappa=\Gamma_c(e+b\bar G_Tc)<1,\qquad K_H=\frac{(1+g)(C_H+C_*b\bar G_T)}{1-\kappa},\\[3pt]K_T=(1+g)C_T+\bar G_TcK_H,\qquad K=(1+g)\sqrt{K_H^2+K_T^2}.\end{gathered}\tag{42}
+\end{equation}
+The inequalities are first established on finite time intervals. If \(\|w(0)\|\le R_0/(2K)\), the bound prevents a first exit from the working ball and extends to all forward times. This avoids assuming in advance that an infinite-time weighted norm is finite. The all-starting-phase constant cannot be replaced by the zero-phase constant; explicit phase-dependent control examples check that distinction.
+
+To obtain the last row, differentiate the uniform local estimate main-text Eq.~(19) with respect to initial data. At integer periods it gives \(\|M^n\|\le205e^{-2^{-16}nT}\). Taking \(n\)th roots and using the spectral-radius formula gives \(\rho(M)\le e^{-2^{-16}T}\), with a unit-circle gap of at least \(4.86003499067997\times10^{-6}\). The factor 205 disappears only in this limit, not in a one-period norm estimate.
+
+The finite-disk postprocessing is verified at 128, 160 and 192 bits, and the disk modulus enclosures are independently checked with exact rational arithmetic. The two-mode positive rate and full-space negative upper bound are therefore separated strictly. The latter is an upper bound, and the interval widths reflect certification precision rather than model accuracy.
+
+\FloatBarrier
+\section{Archived benchmark interval and certificate locations}
+The formal binary-rational endpoints of the benchmark forcing interval in main-text Eq.~(14) are
+\[
+\begin{gathered}
+F_-=211285588668605426412974918319180412169\,2^{-130},\\[3pt]
+F_+=211285609496670189294456611476686635543\,2^{-130}.
+\end{gathered}
+\]
+The printed decimals in the main manuscript are descriptive displays of these exact values. The endpoint record and the uniform interval certificates are archived in \path{05_Reproducibility/Critical_Certificates/round202/parameter_interval.json} and in the corresponding result, acceptance and verification files of the same directory.
+
+The full-space selected local crossing is recorded in \path{05_Reproducibility/Critical_Certificates/round162/result128.json}, including the exact crossing bracket, the certified negative derivative interval and the full-space spectral-count bridge. Its acceptance record certifies the stated local crossing and spectral count; it does not assert an end-to-end independent ROM implementation. The convexity records and their verification scope are archived in \path{05_Reproducibility/Critical_Certificates/round316/}. Selected portable replay packages are available under \path{05_Reproducibility/} in the accompanying GitHub repository.
+
+\end{document}

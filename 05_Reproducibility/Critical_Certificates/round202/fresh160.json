@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "precision_bits": 160,
+  "interval_exact_dyadics": [
+    [
+      211285588668605426412974918319180412169,
+      -130
+    ],
+    [
+      211285609496670189294456611476686635543,
+      -130
+    ]
+  ],
+  "interval_display": [
+    "[0.15522813493131700081487991122468358715201366658 +/- 4.76e-48]",
+    "[0.15522815023336229289483548598490188654768852619 +/- 4.72e-48]"
+  ],
+  "interval_width_exact_dyadic": [
+    10414032381440740846578753111687,
+    -129
+  ],
+  "full_selected_Re_lambda_uniform_upper_exact_dyadic": [
+    -1077546848884132153319946317748710727860937366053,
+    -187
+  ],
+  "full_selected_Re_lambda_uniform_upper_display": "[-5.4932197402354362990368526983838879074942432007e-9 +/- 1.72e-56]",
+  "full_spectrum_strictly_stable_every_F": true,
+  "ROM_exactly_two_unstable_multipliers_every_F": true,
+  "all_spatial_modes_all_time_and_all_parameters": true,
+  "rows": [
+    {
+      "index": 64,
+      "left": [
+        211285588668605426412974918319180412169,
+        -130
+      ],
+      "right": [
+        211285609496670189294456611476686635543,
+        -130
+      ],
+      "whole_space_all_time_peak_relative_error_upper": 0.007429803726638534,
+      "whole_space_all_time_peak_relative_error_exact_dyadic": [
+        1389909799875770938927360776598685509675871577061,
+        -167
+      ],
+      "first_harmonic_first_mode_amplitude_relative_error_upper": 0.0008987147391808985,
+      "amplitude_exact_dyadic": [
+        1344996416313649540768520482934963323431142495393,
+        -170
+      ],
+      "full_head_RMS_lower": "[5.5813636407866803998189112805366745104167073600 +/- 3.32e-47]",
+      "ROM_uniform_orbit_error_upper": 0.00016428069013729022,
+      "full_tail_energy_upper": 0.000992931490791626,
+      "full_true_orbit_error_upper": 8.646239819336419e-11,
+      "passed_5percent_waveform_and_original_amplitude": true
+    }
+  ],
+  "maximum_waveform_peak_relative_error_upper": 0.007429803726638534,
+  "maximum_original_amplitude_relative_error_upper": 0.0008987147391808985,
+  "full97_periodic_family_and_ROM199_connected_branch_shared": true,
+  "not_new_Floquet_solve": true,
+  "no_global_first_instability_or_originality_claim": true,
+  "self_review_not_external": true
+}

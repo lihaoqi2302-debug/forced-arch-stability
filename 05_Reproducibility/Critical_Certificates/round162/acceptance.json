@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "full-space count bridge and same-target unique transverse boundary using independently certified Chebyshev reference flows, shared orbit/sources/candidates",
+  "fresh160_bridge_passed": true,
+  "tenfold_Green_negative_control_rejected": true,
+  "spectral_proof_stage_no_Taylor_flow_values": true,
+  "end_to_end_independent_ROM": false,
+  "protected_files_checked": 12462,
+  "protected_mismatches": [],
+  "self_review_not_external": true
+}

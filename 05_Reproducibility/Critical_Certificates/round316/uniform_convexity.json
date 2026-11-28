@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "source": "curvature_path_deflated.json",
+      "condition": "half_damping",
+      "bits": 128,
+      "curvature_hull": [
+        "581390369/70368744177664",
+        "87658159/4398046511104"
+      ],
+      "public_outward_bounds": [
+        "41/5000000",
+        "1/50000"
+      ]
+    },
+    {
+      "source": "curvature_path_deflated.json",
+      "condition": "half_damping",
+      "bits": 160,
+      "curvature_hull": [
+        "581390369/70368744177664",
+        "87658159/4398046511104"
+      ],
+      "public_outward_bounds": [
+        "41/5000000",
+        "1/50000"
+      ]
+    },
+    {
+      "source": "curvature_path_deflated.json",
+      "condition": "frequency_low",
+      "bits": 128,
+      "curvature_hull": [
+        "140946803/8796093022208",
+        "687998635/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "1/62500",
+        "49/2500000"
+      ]
+    },
+    {
+      "source": "curvature_path_deflated.json",
+      "condition": "frequency_low",
+      "bits": 160,
+      "curvature_hull": [
+        "140946803/8796093022208",
+        "687998635/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "1/62500",
+        "49/2500000"
+      ]
+    },
+    {
+      "source": "curvature_path_refined.json",
+      "condition": "half_damping",
+      "bits": 128,
+      "curvature_hull": [
+        "148053459/17592186044416",
+        "694836813/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "41/5000000",
+        "1/50000"
+      ]
+    },
+    {
+      "source": "curvature_path_refined.json",
+      "condition": "half_damping",
+      "bits": 160,
+      "curvature_hull": [
+        "148053459/17592186044416",
+        "694836813/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "41/5000000",
+        "1/50000"
+      ]
+    },
+    {
+      "source": "curvature_path_refined.json",
+      "condition": "frequency_low",
+      "bits": 128,
+      "curvature_hull": [
+        "566177537/35184372088832",
+        "685627387/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "1/62500",
+        "49/2500000"
+      ]
+    },
+    {
+      "source": "curvature_path_refined.json",
+      "condition": "frequency_low",
+      "bits": 160,
+      "curvature_hull": [
+        "566177537/35184372088832",
+        "685627387/35184372088832"
+      ],
+      "public_outward_bounds": [
+        "1/62500",
+        "49/2500000"
+      ]
+    }
+  ],
+  "full_path_strict_convexity": true
+}
